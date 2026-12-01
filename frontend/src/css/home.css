@@ -343,6 +343,10 @@ div[data-section-id="mais_vendidos"] { padding: 3.75rem 0 4.375rem; }
    4) LINHAS (0:393 / 0:765) — foto + gradiente azul, texto embaixo à esquerda
    ========================================================================== */
 [data-section-id="linhas"] .banner-block { border-radius: 1rem; overflow: hidden; }
+/* Fundo índigo (o mesmo do degradê) atrás da foto: enquanto ela não carrega (é lazy, abaixo da dobra) o texto branco
+   fica sobre azul, não sobre o placeholder cinza-claro — o Lighthouse media 1,07:1 ali, porque não enxerga o degradê
+   do ::after. Com a foto carregada nada muda: ela cobre o contêiner inteiro. */
+[data-section-id="linhas"] .media-visual { background-color: var(--qd-indigo); }
 [data-section-id="linhas"] .media-visual::after {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(90deg, rgba(47, 50, 149, .9) 28%, rgba(47, 50, 149, .48) 61.5%, rgba(47, 50, 149, 0) 100%);

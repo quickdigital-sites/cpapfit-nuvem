@@ -89,13 +89,15 @@ página. O custo atribuído ao `app.js` no Lighthouse é estilo/layout disparado
 | `nav-more.js`: no celular não mexe mais em todos os itens do menu a cada carga | `frontend/src/js/components/nav-more.js` | forced reflow (23 ms) atribuído ao `app.js` |
 | `whatsapp-float.js`: observa só a classe do `<body>` (modais) e da barra fixa, e mede no início do frame | `frontend/src/js/components/whatsapp-float.js` | antes observava a classe de **qualquer** elemento; o lazysizes/carrosséis mudam classes o tempo todo na carga e cada mudança medida layout |
 | IDs únicos nos selects de variante da compra rápida (`variation_N_<produto>`) | `theme/snippets/product/product-variants.tpl` | o mesmo `variation_1` aparecia 49× na listagem, com `<label for>` — todo rótulo apontava para o 1º card. O `store.js` acha o select pelo `name` quando o id não bate |
+| Fundo índigo atrás da foto dos banners "Linhas" (Resmed/Philips) | `frontend/src/css/home.css` | enquanto a foto (lazy) não carrega, o texto branco ficava sobre o placeholder cinza-claro: Lighthouse 1,07–1,11:1. Acessibilidade da home 97 → 100 no Lighthouse local. Muda só o fundo durante a carga; com a foto carregada é igual |
 | Seta desativada da paginação sem `aria-label` (fica `aria-hidden`) | `frontend/src/js/components/plp.js` | `aria-label` em `<span>` sem papel é inválido (aria-prohibited-attr) |
 
 **Visual: sem mudança.** Comparação do estilo calculado (`getComputedStyle` de cada elemento + `::before/::after`)
 entre o CSS atual e o separado, na loja real: home, listagem, busca, produto, Quem somos, Nossas lojas, Política de
 privacidade, contato, carrinho, 404, blog, login e cadastro, em 412 / 1024 / 1440 px — **0 diferenças** (fora a
 animação de placeholder das imagens, que muda de quadro entre as duas cargas). A primeira passada achou as setas dos
-relacionados na PDP (regra global que estava no `home.css`); corrigido e reconferido.
+relacionados na PDP (regra global que estava no `home.css`); corrigido e reconferido. O fundo dos banners "Linhas"
+é a única diferença intencional (2 elementos, só visível antes da foto carregar).
 
 Ficou de fora de propósito: mexer em `store.js`/`libraries-standalone.js` (Ipanema), carregar o CSS de forma
 assíncrona (daria flash/layout shift), adiar GTM/tags pelo tema, checkout.
@@ -154,8 +156,9 @@ Ordem sugerida: 6 (é perda de dados), 4a, 1–3, 5. Conferir cada mudança no P
   em vários tamanhos (o `qd-hero-picture.tpl` já usa isso quando a imagem é `@media-lib`). Logo da Resmed no hero:
   PNG 519×115 (19 KB) baixado junto com a foto do banner.
 - **Contraste (decidir com o Figma):** a marca no card no celular usa `--qd-ink` com opacidade .6 → #929290 sobre
-  #fefdfc (3,06:1, mínimo 4,5:1). Não alterado porque pode ser o valor do Figma. O alerta do banner "Linha Philips" é
-  falso positivo: o texto branco fica sobre um degradê índigo (`::after`) que o verificador não enxerga.
+  #fefdfc (3,06:1, mínimo 4,5:1). Não alterado porque pode ser o valor do Figma.
+  O alerta do banner "Linha Philips" (texto branco sobre um degradê índigo no `::after`, que o verificador não
+  enxerga) foi resolvido no tema: ver seção 3.
 - **Próxima rodada possível no tema:** o HTML da listagem tem 2,9 MB (60 cards, ~640 KB só de indentação). Controle de
   espaço do Twig (`{%-`) nos snippets do card reduziria o download e o parse.
 
