@@ -37,6 +37,10 @@ export default function initNavMore() {
     const overflows = () => list.scrollWidth > list.clientWidth + 1;
 
     const fit = () => {
+      // No celular (menu do hambúrguer) não há o que medir: só desfaz um "Mais" antigo, se houver.
+      // Antes este reset rodava sempre e sujava o layout de todos os itens a cada carga (Lighthouse:
+      // forced reflow em app.js), mesmo sem nada para arrumar.
+      if (!DESKTOP.matches && !more.isConnected) return;
       items().forEach((li) => (li.hidden = false));
       ul.replaceChildren();
       more.remove();
