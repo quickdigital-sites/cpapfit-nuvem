@@ -100,8 +100,11 @@ function buildPagination() {
   const arrow = (dir, p) => {
     const a = document.createElement(p ? "a" : "span");
     a.className = `qd-page qd-page-arrow qd-page-${dir}` + (p ? "" : " is-disabled");
-    if (p) a.href = urlFor(p);
-    a.setAttribute("aria-label", dir === "prev" ? "Página anterior" : "Próxima página");
+    // seta desativada é só visual: aria-label num <span> sem papel é inválido (Lighthouse aria-prohibited-attr)
+    if (p) {
+      a.href = urlFor(p);
+      a.setAttribute("aria-label", dir === "prev" ? "Página anterior" : "Próxima página");
+    } else a.setAttribute("aria-hidden", "true");
     return a;
   };
   wrap.append(arrow("prev", current > 1 ? current - 1 : 0));
