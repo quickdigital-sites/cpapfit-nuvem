@@ -29,10 +29,21 @@ stape.io no console — nenhum dos dois é do tema).
 
 ### Depois
 
-**Ainda não medido na loja** — o tema só muda depois do merge (não há tema de homolog: a loja aceita 2 instalações e as
-duas estão em uso). Medir com as mesmas 3 URLs, 3 rodadas, mesma ferramenta, logo depois do deploy.
+Medido em 01/12 depois do deploy do PR #18 (mesmas URLs, mesma ferramenta, 3 rodadas, mediana). Conferido antes: cada
+template carrega só o seu CSS (`qd-home`, `qd-plp`, `qd-pdp`, `qd-institucional`), todos com 200.
 
-Para não depender só disso, as mudanças de CSS/JS foram testadas num **A/B de laboratório** (seção 4).
+| Página | Nota | FCP | LCP | TBT | SI | CLS | Rodadas (nota) |
+|---|---|---|---|---|---|---|---|
+| Home | 74 | 2,7 s | 3,8 s | 318 ms | 4,4 s | 0,034 | 74 / 77 / 70 |
+| Listagem | 53 | 2,8 s | 8,6 s | 454 ms | 6,7 s | 0,010 | 50 / 53 / 56 |
+| Produto | 67 | 2,7 s | 4,1 s | 372 ms | 6,2 s | 0,002 | 66 / 69 / 67 |
+
+**Essa subida não é do tema.** As mesmas tags (mesmo container, mesmos IDs) executaram ~3× mais rápido no "depois"
+(GA4 ~620 → ~170 ms, Ads ~590 → ~170 ms na home) e a página inteira carregou mais rápido (carga real 4–5 s → 1,6–1,9 s):
+o computador estava mais carregado nas rodadas de "antes", feitas junto com outros testes. Para o Lighthouse, que
+simula a partir do que observou, isso muda tudo. O efeito que dá para atribuir ao tema é o do CSS que bloqueia a
+renderização (estimativa do Lighthouse na home: ~340 → ~170 ms). A comparação justa é o **A/B de laboratório** da
+seção 4 (~20 ms, dentro do ruído). No PageSpeed Insights a home ficou em 57 antes e depois do merge.
 
 ## 2. De onde vem o custo (mediana das 3 rodadas)
 
@@ -89,13 +100,15 @@ página. O custo atribuído ao `app.js` no Lighthouse é estilo/layout disparado
 | `nav-more.js`: no celular não mexe mais em todos os itens do menu a cada carga | `frontend/src/js/components/nav-more.js` | forced reflow (23 ms) atribuído ao `app.js` |
 | `whatsapp-float.js`: observa só a classe do `<body>` (modais) e da barra fixa, e mede no início do frame | `frontend/src/js/components/whatsapp-float.js` | antes observava a classe de **qualquer** elemento; o lazysizes/carrosséis mudam classes o tempo todo na carga e cada mudança medida layout |
 | IDs únicos nos selects de variante da compra rápida (`variation_N_<produto>`) | `theme/snippets/product/product-variants.tpl` | o mesmo `variation_1` aparecia 49× na listagem, com `<label for>` — todo rótulo apontava para o 1º card. O `store.js` acha o select pelo `name` quando o id não bate |
+| Fundo índigo atrás da foto dos banners "Linhas" (Resmed/Philips) | `frontend/src/css/home.css` | enquanto a foto (lazy) não carrega, o texto branco ficava sobre o placeholder cinza-claro: Lighthouse 1,07–1,11:1. Acessibilidade da home 97 → 100 no Lighthouse local. Muda só o fundo durante a carga; com a foto carregada é igual |
 | Seta desativada da paginação sem `aria-label` (fica `aria-hidden`) | `frontend/src/js/components/plp.js` | `aria-label` em `<span>` sem papel é inválido (aria-prohibited-attr) |
 
 **Visual: sem mudança.** Comparação do estilo calculado (`getComputedStyle` de cada elemento + `::before/::after`)
 entre o CSS atual e o separado, na loja real: home, listagem, busca, produto, Quem somos, Nossas lojas, Política de
 privacidade, contato, carrinho, 404, blog, login e cadastro, em 412 / 1024 / 1440 px — **0 diferenças** (fora a
 animação de placeholder das imagens, que muda de quadro entre as duas cargas). A primeira passada achou as setas dos
-relacionados na PDP (regra global que estava no `home.css`); corrigido e reconferido.
+relacionados na PDP (regra global que estava no `home.css`); corrigido e reconferido. O fundo dos banners "Linhas"
+é a única diferença intencional (2 elementos, só visível antes da foto carregar).
 
 Ficou de fora de propósito: mexer em `store.js`/`libraries-standalone.js` (Ipanema), carregar o CSS de forma
 assíncrona (daria flash/layout shift), adiar GTM/tags pelo tema, checkout.
@@ -154,8 +167,9 @@ Ordem sugerida: 6 (é perda de dados), 4a, 1–3, 5. Conferir cada mudança no P
   em vários tamanhos (o `qd-hero-picture.tpl` já usa isso quando a imagem é `@media-lib`). Logo da Resmed no hero:
   PNG 519×115 (19 KB) baixado junto com a foto do banner.
 - **Contraste (decidir com o Figma):** a marca no card no celular usa `--qd-ink` com opacidade .6 → #929290 sobre
-  #fefdfc (3,06:1, mínimo 4,5:1). Não alterado porque pode ser o valor do Figma. O alerta do banner "Linha Philips" é
-  falso positivo: o texto branco fica sobre um degradê índigo (`::after`) que o verificador não enxerga.
+  #fefdfc (3,06:1, mínimo 4,5:1). Não alterado porque pode ser o valor do Figma.
+  O alerta do banner "Linha Philips" (texto branco sobre um degradê índigo no `::after`, que o verificador não
+  enxerga) foi resolvido no tema: ver seção 3.
 - **Próxima rodada possível no tema:** o HTML da listagem tem 2,9 MB (60 cards, ~640 KB só de indentação). Controle de
   espaço do Twig (`{%-`) nos snippets do card reduziria o download e o parse.
 
