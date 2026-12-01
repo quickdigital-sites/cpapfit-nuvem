@@ -10,7 +10,7 @@ regras; o `CLAUDE.md` só aponta para cá. Contexto longo: [HANDOVER.md](HANDOVE
 |---|---|---|
 | Twig (`.tpl`) | servidor da Nuvemshop | `theme/sections`, `theme/blocks`, `theme/snippets`, `theme/layouts` |
 | JSON de páginas/layout (seções, blocos, valores do editor) | servidor | `theme/templates/**/*.json`, `theme/config/settings_data.json` |
-| CSS próprio (Tailwind v4, prefixo `tw:`, sem preflight) | navegador | fonte em `frontend/src/css/` → `theme/static/css/tailwind.css` (gerado) |
+| CSS próprio (Tailwind v4, prefixo `tw:`, sem preflight) | navegador | fonte em `frontend/src/css/` → `theme/static/css/tailwind.css` (todas as páginas) + `qd-<página>.css` (só no template dela, lista em `frontend/css-pages.mjs`) — gerados |
 | JS próprio (esbuild, progressive enhancement) | navegador | fonte em `frontend/src/js/` → `theme/static/js/app.js` (gerado) |
 | Componentes HTML (`tw:`) | viram blocks "Código" | `design/components/*.html` + `design/pages/*.yaml` → `frontend/compose.mjs` |
 | Checkout | servidor (SASS) | bloco "CPAP Fit" no fim de `theme/static/checkout.scss.tpl` |
@@ -65,6 +65,8 @@ skill `figma-parity-check`.
 - **Editor (Personalizar layout):** rótulos em português simples para o lojista; cada campo novo entra em
   [docs/editor-mapa.md](docs/editor-mapa.md). Receita: skill `theme-section`.
 - **CSS:** em `frontend/src/css/<área>.css` (main, home, plp, pdp, cart, footer, institucional, product-card).
+  `home`, `plp`, `pdp` e `institucional` carregam só nos templates delas (`frontend/css-pages.mjs`); variável
+  `:root` ou `@keyframes` usada por mais de uma área vai no `main.css`.
   Seletores escopados (`.js-navigation-bar …`, `div[data-section-id="footer"] …`), sem `#id`. Cores do projeto
   em variáveis `--qd-*` (`:root` de `main.css`).
 - **Links:** use `{% include 'snippets/qd-link-attrs.tpl' with { url: … } %}` em todo `<a>` com URL de setting
@@ -96,7 +98,7 @@ skill `figma-parity-check`.
 ## O que não tocar
 
 - CSS/JS do Ipanema: `theme/static/css/style-*.css`, `theme/static/js/store.js`, `libraries*` (vêm do tema base).
-- Arquivos gerados: `theme/static/css/tailwind.css`, `theme/static/js/app.js`, o bloco entre
+- Arquivos gerados: `theme/static/css/tailwind.css`, `theme/static/css/qd-*.css`, `theme/static/js/app.js`, o bloco entre
   `/* nuvemshop-dev:start */`…`end` em `settings_data.json`, as seções `cmp_*` e blocks "Código" gerados pelo
   `compose.mjs` — edite a fonte (`frontend/src`, `design/`).
 - Segredos: `.env`, `theme/.nuvem`, `theme/manifest.json`, tokens em `.mcp.json`.

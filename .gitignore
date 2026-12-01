@@ -14,6 +14,7 @@ yarn-error.log*
 
 # --- Saída de build do frontend (gerada pelo CI / npm run build) ---
 theme/static/css/tailwind.css
+theme/static/css/qd-*.css
 theme/static/js/app.js
 
 # --- Build dos nube-apps ---

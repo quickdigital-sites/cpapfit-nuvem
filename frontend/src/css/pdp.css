@@ -5,8 +5,7 @@
    ========================================================================== */
 /* Anti layout shift: o pdp.js reorganiza o topo (card do título, preços, WhatsApp) depois do parse.
    Até ele terminar (html.qd-pdp-ready) o bloco fica invisível — elemento invisível não conta CLS.
-   Se o JS falhar, aparece sozinho em 3s. */
-@keyframes qd-reveal { to { visibility: visible; } }
+   Se o JS falhar, aparece sozinho em 3s (@keyframes qd-reveal no main.css). */
 html:not(.qd-pdp-ready) .template-product .js-product-detail { visibility: hidden; animation: qd-reveal 0s 3s forwards; }
 .qd-pdp .js-product-detail { background: var(--qd-offwhite); color: var(--qd-ink); }
 .qd-pdp .js-product-detail > .container > .breadcrumbs {
