@@ -10,6 +10,18 @@ Convenção: `[ ]` aberto · `[x]` resolvido (mantém no histórico com a data).
 
 ## Aberto
 
+- [ ] **PageSpeed celular — rodada de 2026-12-01** (relatório completo, números e lista para o GTM:
+  [docs/pagespeed-2026-12.md](docs/pagespeed-2026-12.md)). Feito no tema (PR `perf/pagespeed-mobile`): CSS por página
+  (a 1ª pintura espera ~8 KB gzip a menos), ajustes de JS que forçavam layout, IDs repetidos e ARIA. **Falta:**
+  - **Medir depois do merge** (3 rodadas por página, mesmas URLs) — não há tema de homolog para medir antes.
+  - **Container GTM (quem administra):** itens 1–6 do relatório — Ads/GA4 em "Janela carregada", um gtag só,
+    banner de cookies do RD Station (é o LCP da listagem e duplica o aviso da plataforma), endpoint do stape.io
+    com 404 (o PageView/CAPI do servidor está se perdendo).
+  - **Conteúdo do editor:** imagens da home vêm do jsDelivr sem tamanhos (srcset repete o mesmo arquivo); subir na
+    biblioteca de mídia da Nuvemshop. Logo Resmed do hero é PNG de 519 px (19 KB) exibido pequeno.
+  - **Contraste a decidir com o Figma:** marca no card no celular (`.qd-item-brand`, opacidade .6 → #929290, 3,06:1).
+  - **Domínio:** em 01/12 algumas cargas de `www.cpapfit.com.br` deste computador ainda caíram na loja antiga
+    (Climba); DNS público já aponta para a Nuvemshop. Conferir se a Climba ainda atende o domínio.
 - [ ] **Clarity e Trustvox (2026-10-26):** ainda não instalados — dependem dos acessos da CPAP Fit (contas/IDs).
 - [x] **add_to_cart no dataLayer (2026-10-26):** a plataforma **já envia** o `add_to_cart` nativo (GTM-KP2VVCPZ,
   Códigos externos) — `{ ecommerce: null }` e depois o evento, no mesmo formato de items do `view_item`, ~1 s depois

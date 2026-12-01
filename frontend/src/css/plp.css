@@ -6,7 +6,7 @@
    ========================================================================== */
 /* Anti layout shift: o plp.js leva título/contagem/ordenação para a coluna de produtos e monta a
    paginação depois do parse. Até ele terminar (html.qd-plp-ready) esses blocos ficam invisíveis.
-   Se o JS falhar, aparecem sozinhos em 3s (@keyframes qd-reveal em pdp.css). */
+   Se o JS falhar, aparecem sozinhos em 3s (@keyframes qd-reveal no main.css). */
 html:not(.qd-plp-ready) :is(.template-category, .template-search) :is(.page-header, .section-main-products-grid) {
   visibility: hidden; animation: qd-reveal 0s 3s forwards;
 }

@@ -49,6 +49,10 @@
     {# nuvemshop-dev:start — gerado por frontend/inject.mjs, não edite este trecho #}
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="stylesheet" href="{{ 'css/tailwind.css' | static_url }}">
+    {% if template in ['home', 'page'] %}<link rel="stylesheet" href="{{ 'css/qd-home.css' | static_url }}">{% endif %}
+    {% if template in ['category', 'search'] %}<link rel="stylesheet" href="{{ 'css/qd-plp.css' | static_url }}">{% endif %}
+    {% if template in ['product'] %}<link rel="stylesheet" href="{{ 'css/qd-pdp.css' | static_url }}">{% endif %}
+    {% if template in ['page', 'contact'] %}<link rel="stylesheet" href="{{ 'css/qd-institucional.css' | static_url }}">{% endif %}
     <script defer src="{{ 'js/app.js' | static_url }}"></script>
     {# nuvemshop-dev:end #}
 

@@ -79,7 +79,8 @@ frontend/
         └── components/        um arquivo por componente
 
 theme/static/
-├── css/tailwind.css           GERADO pelo build
+├── css/tailwind.css           GERADO pelo build (núcleo: todas as páginas)
+├── css/qd-<página>.css        GERADO pelo build (home, plp, pdp, institucional — só no template delas)
 ├── css/style-*.css            do Ipanema (não mexer pelo build)
 ├── js/app.js                  GERADO pelo build
 └── js/store.js                do Ipanema (não mexer pelo build)
@@ -119,6 +120,18 @@ depois do CSS do Ipanema no `theme/layouts/layout.tpl`:
 ```
 
 O `tailwind.css` precisa vir **depois** do CSS do Ipanema, para as classes `tw:` conseguirem sobrescrever.
+
+### CSS por página (2026-12-01)
+
+O CSS do tema bloqueia a 1ª pintura, então cada página só espera o que usa:
+
+- `tailwind.css` (de `src/css/main.css`): utilitários `tw:`, header, ícones, card de produto, rodapé, carrinho — todas as páginas.
+- `qd-home.css`, `qd-plp.css`, `qd-pdp.css`, `qd-institucional.css`: um módulo de `src/css/` cada, impressos pelo
+  `layout.tpl` só nos templates listados em `frontend/css-pages.mjs` (`build-css.mjs` e `inject.mjs` leem a mesma lista).
+  A home também carrega em `page` (Quem somos reaproveita seções da home).
+- Variável de `:root` ou `@keyframes` usada em mais de uma área fica no `main.css`; regra que vale para todas as
+  páginas (ex.: setas de carrossel) também. Ao mover CSS entre arquivos, compare o estilo calculado das páginas antes
+  e depois (a ordem da cascata muda: os arquivos de página vêm depois do núcleo).
 
 Dentro de CSS/SASS, imagens também precisam do helper — caminho relativo não funciona:
 

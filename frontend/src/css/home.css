@@ -5,12 +5,7 @@
    NÃO é seletor de ID, então respeita a regra da plataforma).
    Breakpoint mobile: < 768px (Figma mobile = 390px).
    ========================================================================== */
-:root {
-  --qd-beige: #e5e0d8;   /* fundo de Categorias e Serviços */
-  --qd-teal: #23b9a3;    /* bullet ativo do hero */
-  --qd-dark: #2a282b;    /* chevrons das setas */
-  --qd-grad-indigo: linear-gradient(90deg, #2f3295 37%, rgba(47, 50, 149, .53) 62%, rgba(47, 50, 149, 0) 100%);
-}
+/* Variáveis --qd-beige/teal/dark/grad-indigo: main.css (:root) — também usadas fora da home. */
 
 /* --- Títulos de seção (22px SemiBold / mobile 18px Bold) ------------------ */
 .qd-section-title,
@@ -434,16 +429,7 @@ div[data-section-id="videos"] { padding: 1.25rem 0 4.375rem !important; }
   [data-section-id="videos"] .video-block + .text-block p { font-size: 0.75rem; line-height: 0.9375rem; }
 }
 
-/* ==========================================================================
-   Setas dos carrosséis abaixo de ~1720px: o tema as põe 32px FORA do container
-   (.swiper-button-outside), o que gera rolagem lateral quando não há margem.
-   Aqui elas entram na borda do carrossel, com sombra para destacar do card.
-   ========================================================================== */
-@media (min-width: 48em) and (max-width: 107.4988em) {
-  .swiper-button-outside.swiper-button-prev { left: 0.25rem !important; }
-  .swiper-button-outside.swiper-button-next { right: 0.25rem !important; }
-  .swiper-button-outside:is(.swiper-button-prev, .swiper-button-next) { box-shadow: 0 2px 10px rgba(0, 0, 0, .15); }
-}
+/* Setas dos carrosséis (.swiper-button-outside) abaixo de ~1720px: regra de todas as páginas, no main.css. */
 
 /* Dicas & Vídeos entre 768 e 1199: 4 cards de 284px não cabem — vira faixa com rolagem por toque */
 @media (min-width: 48em) and (max-width: 74.9988em) {

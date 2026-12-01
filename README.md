@@ -19,7 +19,7 @@ nuvemshop-dev/
 │   ├── build.mjs          bundle com nome fixo (sem hash)
 │   └── src/{css,js}/
 ├── theme/                 tema da loja (pull via CLI) — versionado aqui
-│   └── static/            do Ipanema; tailwind.css e app.js são gerados (e injetados, sem fork)
+│   └── static/            do Ipanema; tailwind.css, qd-*.css e app.js são gerados
 ├── scripts/
 │   ├── get-token.py       troca o code do OAuth pelo access_token e grava no .env
 │   └── theme-push.sh      build + deploy manual: homolog | prod [--publish]

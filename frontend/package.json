@@ -6,12 +6,12 @@
   "description": "Build de CSS (Tailwind) e JS (esbuild + Alpine) para o tema Nuvemshop",
   "scripts": {
     "build": "npm run build:css && npm run build:js && npm run compose && npm run inject",
-    "build:css": "tailwindcss -i src/css/main.css -o ../theme/static/css/tailwind.css --minify",
+    "build:css": "node build-css.mjs",
     "build:js": "node build.mjs",
     "compose": "node compose.mjs",
     "inject": "node inject.mjs",
-    "dev": "node build.mjs --watch & node compose.mjs --watch & node inject.mjs --watch & tailwindcss -i src/css/main.css -o ../theme/static/css/tailwind.css --watch",
-    "clean": "rm -f ../theme/static/css/tailwind.css ../theme/static/js/app.js",
+    "dev": "node build.mjs --watch & node compose.mjs --watch & node inject.mjs --watch & node build-css.mjs --watch",
+    "clean": "rm -f ../theme/static/css/tailwind.css ../theme/static/css/qd-*.css ../theme/static/js/app.js",
     "lint": "stylelint \"src/css/**/*.css\""
   },
   "dependencies": {

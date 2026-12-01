@@ -37,7 +37,11 @@
 		{% endif %}
 		<div class="js-product-variants-group product-detail-variants-group {{ variants_group_spacing }} {% if variation.name in ['Color', 'Cor'] %}js-color-variants-container{% endif %}" data-variation-id="{{ variation.id }}">
 			{% if quickshop %}
-				{% embed "snippets/forms/form-select.tpl" with{select_label: true, select_label_name: '' ~ variation.name ~ '', select_for: 'variation_' ~ loop.index , select_id: 'variation_' ~ loop.index, select_name: 'variation' ~ '[' ~ variation.id ~ ']', select_group_custom_class: hidden_variant_select, select_custom_class: 'js-variation-option js-refresh-installment-data'} %}
+				{# CPAP Fit: id com o produto — cada card da listagem/vitrine imprime estes selects, e o mesmo
+				   variation_N repetido fazia todo <label for> apontar para o 1º card (Lighthouse: IDs duplicados).
+				   O store.js acha o select pelo name quando o id não bate (changeVariantButton). #}
+				{% set qd_variation_id = 'variation_' ~ loop.index ~ '_' ~ product.id %}
+				{% embed "snippets/forms/form-select.tpl" with{select_label: true, select_label_name: '' ~ variation.name ~ '', select_for: qd_variation_id, select_id: qd_variation_id, select_name: 'variation' ~ '[' ~ variation.id ~ ']', select_group_custom_class: hidden_variant_select, select_custom_class: 'js-variation-option js-refresh-installment-data'} %}
 					{% block select_options %}
 						{% for option in variation.options %}
 							<option value="{{ option.id }}" {% if product.default_options[variation.id] is same as(option.id) %}selected="selected"{% endif %}>{{ option.name }}</option>

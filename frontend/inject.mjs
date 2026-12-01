@@ -20,6 +20,7 @@
 import { existsSync, readdirSync, readFileSync, watch, writeFileSync } from "node:fs";
 import { basename, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { CSS_PAGES, pageCssOut } from "./css-pages.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CSS_OUT = resolve(root, "theme/static/css/tailwind.css");
@@ -88,12 +89,13 @@ function splitCss(css, max) {
 }
 
 function injectJs() {
-  const css = existsSync(CSS_OUT)
-    ? readFileSync(CSS_OUT, "utf8")
-        .replace(/\/\*![\s\S]*?\*\/\s*/, "") // banner de licença do Tailwind
-        .replace(/<\/style/gi, "<\\/style")
-        .trim()
-    : "";
+  // modo footer (sem fork) não tem como escolher por template: vai o núcleo + todos os CSS de página
+  const css = [CSS_OUT, ...CSS_PAGES.map((p) => resolve(root, "frontend", pageCssOut(p.name)))]
+    .filter(existsSync)
+    .map((f) => readFileSync(f, "utf8").replace(/\/\*![\s\S]*?\*\/\s*/, "")) // banner de licença do Tailwind
+    .join("\n")
+    .replace(/<\/style/gi, "<\\/style")
+    .trim();
   const js = existsSync(JS_OUT)
     ? readFileSync(JS_OUT, "utf8")
         .replace(/\/\/# sourceMappingURL=.*$/m, "") // sourcemap inline do modo watch
@@ -157,6 +159,9 @@ function injectHead() {
     `    <link rel="preconnect" href="https://cdn.jsdelivr.net">`,
     // (static_inline foi testado: nesta loja ele vira um <link> igual — sem ganho)
     `    <link rel="stylesheet" href="{{ 'css/tailwind.css' | static_url }}">`,
+    // CSS de página (css-pages.mjs): só nos templates que usam — a 1ª pintura não espera o CSS das outras
+    ...CSS_PAGES.map((p) =>
+      `    {% if template in ${JSON.stringify(p.templates).replace(/"/g, "'").replace(/,/g, ", ")} %}<link rel="stylesheet" href="{{ 'css/qd-${p.name}.css' | static_url }}">{% endif %}`),
     `    <script defer src="{{ 'js/app.js' | static_url }}"></script>`,
     ...alpineTags().map((t) => `    ${t}`),
     `    ${HEAD_END}`,
@@ -169,7 +174,7 @@ function injectHead() {
   if (!layout.includes(HEAD_START)) throw new Error("não achei onde inserir no layout.tpl");
   if (readFileSync(LAYOUT, "utf8") !== layout) {
     writeFileSync(LAYOUT, layout);
-    console.log("inject: layout.tpl atualizado (<link> tailwind.css + <script> app.js no <head>)");
+    console.log("inject: layout.tpl atualizado (<link> tailwind.css + CSS de página + <script> app.js no <head>)");
   }
   // remove a seção do modo footer, se ainda estiver lá
   const data = JSON.parse(readFileSync(FOOTER, "utf8"));

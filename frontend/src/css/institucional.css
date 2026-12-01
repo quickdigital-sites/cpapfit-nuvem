@@ -261,7 +261,7 @@ div[data-section-id="quem_somos_hero"] { min-height: 0 !important; }
 }
 /* Troca, Devolução, Garantia: cada h2 já tem a geometria do cartão da sanfona que o JS monta (o 1º aberto, os
    outros fechados) e fica reservado o "Ainda continua com dúvida?" (margem 1.25 + texto 1.2188 + gap 0.75 + botão 2
-   + gap 1.25rem). Os cartões ficam invisíveis até o JS (se ele falhar, aparecem em 3s, qd-reveal em pdp.css);
+   + gap 1.25rem). Os cartões ficam invisíveis até o JS (se ele falhar, aparecem em 3s, qd-reveal no main.css);
    a introdução (LCP) já aparece. */
 html:not(.qd-inst-ready) :is(.page-trocas-e-devolucoes, .page-troca-devolucao-garantia) .page-content { row-gap: 0; margin-bottom: 6.4688rem; }
 html:not(.qd-inst-ready) :is(.page-trocas-e-devolucoes, .page-troca-devolucao-garantia) .page-content > :not(h2, h2 ~ *) { margin-bottom: 1.625rem; }
