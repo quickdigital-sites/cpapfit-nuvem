@@ -29,10 +29,21 @@ stape.io no console — nenhum dos dois é do tema).
 
 ### Depois
 
-**Ainda não medido na loja** — o tema só muda depois do merge (não há tema de homolog: a loja aceita 2 instalações e as
-duas estão em uso). Medir com as mesmas 3 URLs, 3 rodadas, mesma ferramenta, logo depois do deploy.
+Medido em 01/12 depois do deploy do PR #18 (mesmas URLs, mesma ferramenta, 3 rodadas, mediana). Conferido antes: cada
+template carrega só o seu CSS (`qd-home`, `qd-plp`, `qd-pdp`, `qd-institucional`), todos com 200.
 
-Para não depender só disso, as mudanças de CSS/JS foram testadas num **A/B de laboratório** (seção 4).
+| Página | Nota | FCP | LCP | TBT | SI | CLS | Rodadas (nota) |
+|---|---|---|---|---|---|---|---|
+| Home | 74 | 2,7 s | 3,8 s | 318 ms | 4,4 s | 0,034 | 74 / 77 / 70 |
+| Listagem | 53 | 2,8 s | 8,6 s | 454 ms | 6,7 s | 0,010 | 50 / 53 / 56 |
+| Produto | 67 | 2,7 s | 4,1 s | 372 ms | 6,2 s | 0,002 | 66 / 69 / 67 |
+
+**Essa subida não é do tema.** As mesmas tags (mesmo container, mesmos IDs) executaram ~3× mais rápido no "depois"
+(GA4 ~620 → ~170 ms, Ads ~590 → ~170 ms na home) e a página inteira carregou mais rápido (carga real 4–5 s → 1,6–1,9 s):
+o computador estava mais carregado nas rodadas de "antes", feitas junto com outros testes. Para o Lighthouse, que
+simula a partir do que observou, isso muda tudo. O efeito que dá para atribuir ao tema é o do CSS que bloqueia a
+renderização (estimativa do Lighthouse na home: ~340 → ~170 ms). A comparação justa é o **A/B de laboratório** da
+seção 4 (~20 ms, dentro do ruído). No PageSpeed Insights a home ficou em 57 antes e depois do merge.
 
 ## 2. De onde vem o custo (mediana das 3 rodadas)
 

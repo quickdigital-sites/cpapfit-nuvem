@@ -13,7 +13,7 @@ Convenção: `[ ]` aberto · `[x]` resolvido (mantém no histórico com a data).
 - [ ] **PageSpeed celular — rodada de 2026-12-01** (relatório completo, números e lista para o GTM:
   [docs/pagespeed-2026-12.md](docs/pagespeed-2026-12.md)). Feito no tema (PR `perf/pagespeed-mobile`): CSS por página
   (a 1ª pintura espera ~8 KB gzip a menos), ajustes de JS que forçavam layout, IDs repetidos e ARIA. **Falta:**
-  - **Medir depois do merge** (3 rodadas por página, mesmas URLs) — não há tema de homolog para medir antes.
+  - ~~Medir depois do merge~~ (2026-12-01): no ar e medido — ganho do tema dentro do ruído; ver relatório ("Depois").
   - **Container GTM (quem administra):** itens 1–6 do relatório — Ads/GA4 em "Janela carregada", um gtag só,
     banner de cookies do RD Station (é o LCP da listagem e duplica o aviso da plataforma), endpoint do stape.io
     com 404 (o PageView/CAPI do servidor está se perdendo).
