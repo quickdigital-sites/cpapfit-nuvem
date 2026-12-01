@@ -79,7 +79,7 @@
     },
     "qd_stores": {
       "type": "qd-stores",
-      "settings": {},
+      "settings": [],
       "blocks": {
         "loja_1": {
           "type": "qd-store",
@@ -88,13 +88,13 @@
             "uf": "SC",
             "image": "https://cdn.jsdelivr.net/gh/quickdigital-sites/quickdigital-sites-cpapfit-assets@0f226159057ac2cb72437865c6e4510e67bec7c0/design/assets/institucional/loja.webp",
             "subtitle": "SC / Florianópolis",
-            "address": "Rua Emílio Blum, 131 - Ed. Hantei Torre A, Sala 206",
-            "address_2": "Centro, Florianópolis - SC, 88020-010",
+            "address": "Rua Santo Inácio de Loyola, 87, Loja 1",
+            "address_2": "Centro, Florianópolis - SC, 88015-330",
             "hours": "<p>Seg. a Sex. das 09h às 18h<br>Sáb das 09h às 12h30</p>",
             "phone": "(48) 4042-1861",
             "email": "atendimento@cpapfit.com.br",
             "whatsapp": "554840421861",
-            "map_url": "https://www.google.com/maps/search/?api=1&query=Rua+Em%C3%ADlio+Blum+131+Florian%C3%B3polis+SC+88020-010"
+            "map_url": "https://www.google.com/maps/search/?api=1&query=Rua+Santo+In%C3%A1cio+de+Loyola+87+Florian%C3%B3polis+SC+88015-330"
           }
         }
       },
@@ -265,7 +265,7 @@
               "type": "category-item",
               "settings": {
                 "text": "Aluguel de CPAP e BIPAP",
-                "link": "/servicos/aluguel-de-equipamentos/",
+                "link": "https://wa.me/554840421861",
                 "image": "https://cdn.jsdelivr.net/gh/quickdigital-sites/quickdigital-sites-cpapfit-assets@0f226159057ac2cb72437865c6e4510e67bec7c0/design/assets/home/servico-aluguel-cpap.png"
               }
             },
@@ -273,7 +273,7 @@
               "type": "category-item",
               "settings": {
                 "text": "Acompanhamento clínico",
-                "link": "/servicos/apoio-e-monitoramento-de-cpap1/",
+                "link": "/acompanhamento-passos/",
                 "image": "https://cdn.jsdelivr.net/gh/quickdigital-sites/quickdigital-sites-cpapfit-assets@0f226159057ac2cb72437865c6e4510e67bec7c0/design/assets/home/servico-acompanhamento.png"
               }
             },
@@ -281,7 +281,7 @@
               "type": "category-item",
               "settings": {
                 "text": "Aluguel de ventiladores",
-                "link": "/servicos/aluguel-de-equipamentos/",
+                "link": "https://wa.me/554840421861",
                 "image": "https://cdn.jsdelivr.net/gh/quickdigital-sites/quickdigital-sites-cpapfit-assets@0f226159057ac2cb72437865c6e4510e67bec7c0/design/assets/home/servico-aluguel-ventiladores.png"
               }
             }

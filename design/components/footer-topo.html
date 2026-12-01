@@ -1,5 +1,7 @@
 <!--
   Footer — topo (Figma 24:806 desktop / 24:948 mobile): redes sociais + barra de benefícios com cupom.
+  O cupom nasce escondido (hidden): footer.js só mostra quando há código em Configurações do tema ›
+  Página de produto › Cupom em destaque.
   Seção "Personalizada" antes do footer nativo (design/pages/footer.yaml). Botão COPIAR: data-qd-copy
   (frontend/src/js/components/footer.js). Links das redes: os mesmos da loja atual (cpapfit.com.br).
 -->
@@ -36,7 +38,7 @@
         <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M16.67 2.5L18.33 5.83V16.67C18.33 17.13 17.96 17.5 17.5 17.5H2.5C2.04 17.5 1.67 17.13 1.67 16.67V5.84L3.33 2.5H16.67ZM16.67 7.5H3.33V15.83H16.67V7.5ZM10 8.33L13.33 11.67H10.83V15H9.17V11.67H6.67L10 8.33ZM15.64 4.17H4.36L3.53 5.83H16.47L15.64 4.17Z"/></svg>
         <span><strong>Frete grátis</strong> <a href="/politica-de-entrega/" class="qd-footer-rules">ver regras</a></span>
       </li>
-      <li class="qd-footer-coupon">
+      <li class="qd-footer-coupon" hidden>
         <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.09 1.75L17.34 2.93L18.51 11.18L10.85 18.84C10.53 19.16 10 19.16 9.68 18.84L1.43 10.59C1.1 10.26 1.1 9.74 1.43 9.41L9.09 1.75ZM9.68 3.52L3.19 10L10.27 17.07L16.75 10.59L15.86 4.4L9.68 3.52ZM11.44 8.82C10.79 8.17 10.79 7.12 11.44 6.46C12.09 5.81 13.15 5.81 13.8 6.46C14.45 7.12 14.45 8.17 13.8 8.82C13.15 9.47 12.09 9.47 11.44 8.82Z"/></svg>
         <span class="qd-footer-coupon-body">
           <span><strong>R$ 100 OFF</strong> na linha Philips</span>

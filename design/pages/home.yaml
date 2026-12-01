@@ -78,7 +78,7 @@ sections:
           gap: 10
           vertical_padding: 0
           horizontal_padding: 0
-        block_order: [titulo, texto, cta, cupom]
+        block_order: [titulo, texto, cta]  # cupom QUERO200 removido a pedido da loja (dez/2026)
         blocks:
           titulo:
             type: heading
@@ -101,17 +101,6 @@ sections:
               logo:
                 type: image
                 settings: { image: "asset:home/logo-resmed.png", width: fit, link: /produtos/?brand=Resmed }
-          cupom:
-            type: group
-            settings: { direction: row, alignment: start, gap: 16, width: fill }
-            block_order: [oferta, codigo]
-            blocks:
-              oferta:
-                type: text
-                settings: { text: "<strong>R$ 200 OFF</strong> na Resmed", width: fit }
-              codigo:
-                type: label
-                settings: { text: QUERO200, variant: primary }
 
   # ---------------------------------------------------------------------------------------------
   # Categorias (Figma 0:351 / mobile 0:668) — círculos sobre fundo bege. Título só no mobile (CSS).

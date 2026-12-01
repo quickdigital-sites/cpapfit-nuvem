@@ -27,7 +27,8 @@
             "use_mobile_image": true,
             "image_mobile": "https://cdn.jsdelivr.net/gh/quickdigital-sites/quickdigital-sites-cpapfit-assets@0f226159057ac2cb72437865c6e4510e67bec7c0/design/assets/home/hero-mobile.webp",
             "overlay_color": "#000000",
-            "overlay_opacity": 30
+            "overlay_opacity": 30,
+            "link": "https://www.cpapfit.com.br/produtos/cpap-automatico-dreamstation-e-modem-3g-philips-respironics-1ygb2/"
           },
           "blocks": {
             "titulo": {
@@ -103,16 +104,16 @@
                 "oferta": {
                   "type": "text",
                   "settings": {
-                    "text": "<strong>R$ 200 OFF</strong> na Resmed",
                     "width": "fit",
-                    "size": "paragraph"
+                    "size": "paragraph",
+                    "text": ""
                   }
                 },
                 "codigo": {
                   "type": "label",
                   "settings": {
-                    "text": "QUERO200",
-                    "variant": "primary"
+                    "variant": "primary",
+                    "text": ""
                   }
                 }
               },
@@ -132,7 +133,8 @@
       },
       "block_order": [
         "slide_1"
-      ]
+      ],
+      "disabled": true
     },
     "categorias": {
       "type": "featured-categories",
@@ -292,7 +294,11 @@
             "use_different_mobile_format": true,
             "format_mobile": "slider",
             "columns_mobile": "2",
-            "max_products": 8
+            "max_products": 8,
+            "products_source": {
+              "kind": "category",
+              "id": "41699658"
+            }
           }
         }
       },
@@ -1106,7 +1112,7 @@
               "type": "category-item",
               "settings": {
                 "text": "Aluguel de CPAP e BIPAP",
-                "link": "/servicos/aluguel-de-equipamentos/",
+                "link": "https://wa.me/554840421861",
                 "image": "https://cdn.jsdelivr.net/gh/quickdigital-sites/quickdigital-sites-cpapfit-assets@0f226159057ac2cb72437865c6e4510e67bec7c0/design/assets/home/servico-aluguel-cpap.png"
               }
             },
@@ -1114,7 +1120,7 @@
               "type": "category-item",
               "settings": {
                 "text": "Acompanhamento clínico",
-                "link": "/servicos/apoio-e-monitoramento-de-cpap1/",
+                "link": "/acompanhamento-passos/",
                 "image": "https://cdn.jsdelivr.net/gh/quickdigital-sites/quickdigital-sites-cpapfit-assets@0f226159057ac2cb72437865c6e4510e67bec7c0/design/assets/home/servico-acompanhamento.png"
               }
             },
@@ -1122,7 +1128,7 @@
               "type": "category-item",
               "settings": {
                 "text": "Aluguel de ventiladores",
-                "link": "/servicos/aluguel-de-equipamentos/",
+                "link": "https://wa.me/554840421861",
                 "image": "https://cdn.jsdelivr.net/gh/quickdigital-sites/quickdigital-sites-cpapfit-assets@0f226159057ac2cb72437865c6e4510e67bec7c0/design/assets/home/servico-aluguel-ventiladores.png"
               }
             }
@@ -1139,10 +1145,42 @@
         "titulo",
         "lista"
       ]
+    },
+    "slideshow_1796145123610": {
+      "type": "slideshow",
+      "settings": {
+        "section_width": "full",
+        "auto_height": false,
+        "height_full": 60,
+        "vertical_padding": 0,
+        "horizontal_padding": 0,
+        "autoplay": true,
+        "autoplay_speed": 6,
+        "height": 400,
+        "content_animation": "none",
+        "_custom_name": "Banner principal (fotos que passam sozinhas) (cópia)"
+      },
+      "blocks": {
+        "slide_tj5o": {
+          "type": "slide",
+          "settings": {
+            "image": "@media-lib:fb6f5d52-e733-4594-840a-aa811f607815",
+            "use_mobile_image": true,
+            "image_mobile": "@media-lib:19bf0e3f-4f35-4e80-ab77-e8de575776ab",
+            "link": "https://www.cpapfit.com.br/produtos/cpap-automatico-dreamstation-e-modem-3g-philips-respironics-1ygb2/"
+          },
+          "blocks": [],
+          "block_order": []
+        }
+      },
+      "block_order": [
+        "slide_tj5o"
+      ]
     }
   },
   "order": [
     "hero",
+    "slideshow_1796145123610",
     "categorias",
     "cmp_destaques_abas",
     "destaques_1",

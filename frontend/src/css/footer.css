@@ -46,6 +46,7 @@
   position: relative; display: flex; align-items: center; gap: 1rem;
   font-family: var(--heading-font); font-size: 0.8125rem; line-height: 0.9375rem; text-transform: uppercase;
 }
+.qd-footer-benefits li[hidden] { display: none; } /* cupom sem código configurado */
 .qd-footer-benefits li + li::before { /* divisória de 8px entre os itens */
   content: ""; position: absolute; left: calc(-1 * var(--qd-benefit-gap, 2.5rem) / 2); top: 50%;
   /* stylelint-disable-next-line unit-disallowed-list -- hairline de 1px */

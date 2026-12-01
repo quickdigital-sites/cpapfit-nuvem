@@ -69,12 +69,13 @@ const escapeHtml = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&a
 
 function syncCampaign() {
   const { qdCampaignText: text, qdCampaignCode: code } = document.body.dataset;
-  if (text === undefined && code === undefined) return; // tema antigo sem os atributos: fica o HTML do componente
+  if (text === undefined && code === undefined) return; // tema antigo sem os atributos: o cupom fica escondido
   document.querySelectorAll(".qd-footer-coupon").forEach((li) => {
     if (!code || !code.trim()) {
       li.hidden = true;
       return;
     }
+    li.hidden = false;
     const label = li.querySelector(".qd-footer-coupon-body > span:first-child");
     // "R$ 100 OFF na linha Philips" → valor em negrito, como no componente
     if (label && text) label.innerHTML = escapeHtml(text.trim()).replace(/^(R\$\s?[\d.,]+\s?OFF|\d+%\s?OFF)/i, "<strong>$1</strong>");
