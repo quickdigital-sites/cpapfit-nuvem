@@ -498,6 +498,10 @@
   .modal-nav-hamburger { width: 90% !important; max-width: 21.875rem !important; }
   .modal-nav-hamburger.modal-right { left: 0 !important; right: auto !important; }
 
+  /* Entre 768px e 1199px o Ipanema aplica o estilo do menu de desktop (.nav-item inline-flex, @media 768px)
+     aos itens do hambúrguer: voltam a ser uma linha por item, como no celular. */
+  .modal-nav-hamburger .nav-item { display: block; padding: 0; font-size: inherit; white-space: normal; }
+
   /* "Minha conta" (fica no .modal-footer) sobe para logo abaixo do cabeçalho */
   #nav-hamburger.modal { display: flex; flex-direction: column; }
   #nav-hamburger > .modal-header { order: 0; }

@@ -39,6 +39,7 @@
 				</span>
 			</button>
 
+			{# CPAP Fit: dock_desktop — submenu encostado à esquerda também entre 768px e 1199px (ver header-nav-mobile.tpl) #}
 			{% embed 'snippets/modals/modal.tpl' with {
 				modal_id: nav_panel_id,
 				data_component: 'nav-hamburger',
@@ -48,6 +49,7 @@
 				title: item.name,
 				position: {
 					appear_from: 'right',
+					dock_desktop: 'left',
 				},
 				layout: {
 					overlay: false,

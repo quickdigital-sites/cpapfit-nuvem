@@ -1,4 +1,5 @@
 {# Header Mobile Navigation Block #}
+{# CPAP Fit: dock_desktop — o hambúrguer vale até 1199px; de 768px em diante o Ipanema abria como janela no meio da tela #}
 
 {% embed 'snippets/modals/modal.tpl' with {
     modal_id: 'nav-hamburger',
@@ -6,6 +7,7 @@
     modal_footer: true,
     position: {
         appear_from: 'left',
+        dock_desktop: 'left',
     },
     modal_classes: {
         modal: 'modal-nav-hamburger modal-nav-main',
