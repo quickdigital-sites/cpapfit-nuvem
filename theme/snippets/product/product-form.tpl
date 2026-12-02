@@ -17,6 +17,9 @@
 {% set show_shipping = settings.shipping_calculator_product_page %}
 {% set show_sold_count = settings.products_sold %}
 {% set sold_count_threshold = settings.quantity_products_sold %}
+{# CPAP Fit: sem estoque (nenhuma variante disponível) a página continua no ar, mas sem preço, sem COMPRAR e
+   sem frete — no lugar entra o "Avise-me quando chegar" (snippets/qd-avise-me.tpl). Volta sozinho com o estoque. #}
+{% set qd_sem_estoque = not product.available and not store.is_catalog and not product.isPlaceholder() %}
 
 <div class="product-content">
 
@@ -71,7 +74,7 @@
 	{% if product.compare_at_price > product.price %}
 		{% set discount_rate_percentage = ((product.compare_at_price) - (product.price)) * 100 / (product.compare_at_price) %}
 	{% endif %}
-	{% if not is_subscription_only_product %}
+	{% if not is_subscription_only_product and not qd_sem_estoque %}
 		<div class="js-price-container product-price" data-store="product-price-{{ product.id }}">
 			<div class="product-price-main">
 				<div id="compare_price_display" class="js-compare-price-display product-price-compare" {% if not product.compare_at_price or not product.display_price %}style="display:none;"{% else %} style="display:block;"{% endif %}>
@@ -145,18 +148,18 @@
 
 	{% set installments_info = product.installments_info_from_any_variant %}
 	{% set hasDiscount = product.maxPaymentDiscount.value > 0 %}
-	{% set show_payments_info = show_installments and product.show_installments and product.display_price and installments_info %}
+	{% set show_payments_info = show_installments and product.show_installments and product.display_price and installments_info and not qd_sem_estoque %}
 
 	{{ component('nubesdk-slot', { type: "before_product_detail_payment_options" }) }}
 
-	{% if not home_main_product and (show_payments_info or hasDiscount) %}
+	{% if not home_main_product and (show_payments_info or hasDiscount) and not qd_sem_estoque %}
 		<div {% if installments_info %}data-target="#installments-modal"{% endif %} class="{% if installments_info %}js-modal-open-private js-fullscreen-modal-open{% endif %} js-product-payments-container product-payments-info" {% if not product.display_price or not (product.get_max_installments and product.get_max_installments(false)) %}style="display: none;"{% endif %}>
 	{% endif %}
 		{% if show_payments_info %}
 			{% include 'snippets/payments/installments.tpl' with {location: 'product_detail', container_classes: { installment: "product-installment"}} %}
 		{% endif %}
 
-		{% set hideDiscountContainer = not (hasDiscount and product.showMaxPaymentDiscount) %}
+		{% set hideDiscountContainer = not (hasDiscount and product.showMaxPaymentDiscount) or qd_sem_estoque %}
 		{% set hideDiscountDisclaimer = not product.showMaxPaymentDiscountNotCombinableDisclaimer %}
 
 		<div class="js-product-discount-container product-payment-discount" {% if hideDiscountContainer %}style="display: none;"{% endif %}>
@@ -174,7 +177,7 @@
                     : 'product.not_combinable' | t }}
 			</div>
 		</div>
-	{% if not home_main_product and (show_payments_info or hasDiscount) %}
+	{% if not home_main_product and (show_payments_info or hasDiscount) and not qd_sem_estoque %}
 			<a id="btn-installments" class="product-payments-link btn-link" href="#" {% if not (product.get_max_installments and product.get_max_installments(false)) %}style="display: none;"{% endif %}>
 				{% if not hasDiscount and not show_installments %}
 					{{ 'product.see_payment_methods' | t }}
@@ -282,6 +285,7 @@
 			{% endif %}
 		{% endif %}
 
+		{% if not qd_sem_estoque %}
 		<div class="product-actions{% if show_product_quantity and not product.isSubscribable() %} grid grid-auto-1{% endif %}">
 			{% set product_quantity_home_product_value = home_main_product ? true : false %}
 			{% if show_product_quantity %}
@@ -308,6 +312,7 @@
 
 			</div>
 		</div>
+		{% endif %}
 		{% if settings.ajax_cart %}
 		<div class="js-added-to-cart-product-message product-added-message" style="display: none;">
 			<svg class="product-added-icon icon-inline"><use xlink:href="#check"/></svg>
@@ -319,6 +324,10 @@
 
 	</form>
 
+	{% if qd_sem_estoque %}
+		{% include 'snippets/qd-avise-me.tpl' %}
+	{% endif %}
+
 	{{ component('nubesdk-slot', { type: "after_product_detail_add_to_cart" }) }}
 
 	{% if not home_main_product %}
@@ -328,7 +337,7 @@
 
 		{{ component('nubesdk-slot', { type: "before_product_detail_shipping_options" }) }}
 
-		{% if show_product_fulfillment and not home_main_product %}
+		{% if show_product_fulfillment and not home_main_product and not qd_sem_estoque %}
 			<div class="product-shipping-wrapper shipping-wrapper">
 				{# Shipping calculator and branch link #}
 

@@ -10,6 +10,20 @@ Convenção: `[ ]` aberto · `[x]` resolvido (mantém no histórico com a data).
 
 ## Aberto
 
+- [ ] **Produto sem estoque — "Avise-me quando chegar" (2026-12-02, no ar):** sem estoque, a página e os cards
+  (categoria, busca, vitrines) ficam sem preço, sem COMPRAR/WhatsApp e sem frete; na página entra o formulário
+  (nome, e-mail, WhatsApp) — `snippets/qd-avise-me.tpl`. Schema: `availability` agora sai sempre, por
+  `product.available` (antes usava `product.stock`, vazio no estoque infinito). **Falta:**
+  - **Teste de envio real:** o pedido vai pelo formulário de contato nativo e chega no **e-mail de contato da loja**
+    (assunto/tipo "contato", com o nome e o link do produto na mensagem). Não foi enviado nenhum teste (mandaria
+    e-mail para a loja) — fazer um envio e conferir que chegou.
+  - **O aviso é manual:** a Nuvemshop não tem "avise-me" automático; quando o estoque volta, alguém da loja responde
+    os pedidos recebidos. Para disparo automático seria preciso um app (ex.: integração com RD Station/Bling).
+  - Texto de confirmação ("Pronto! Vamos te avisar quando o produto chegar.") e de erro foram escritos por nós —
+    validar com a CPAP Fit.
+  - Produto com variantes: a regra vale quando **nenhuma** variante tem estoque. Se só algumas estão zeradas, segue o
+    comportamento nativo (botão "Sem estoque" na variante escolhida).
+
 - [ ] **PageSpeed celular — rodada de 2026-12-01** (relatório completo, números e lista para o GTM:
   [docs/pagespeed-2026-12.md](docs/pagespeed-2026-12.md)). Feito no tema (PR `perf/pagespeed-mobile`): CSS por página
   (a 1ª pintura espera ~8 KB gzip a menos), ajustes de JS que forçavam layout, IDs repetidos e ARIA. **Falta:**

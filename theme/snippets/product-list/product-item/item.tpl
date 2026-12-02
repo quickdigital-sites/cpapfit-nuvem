@@ -115,7 +115,11 @@
 
 			{{ component('nubesdk-slot', { type: "before_product_grid_item_price" }) }}
 
-			{% if product.display_price %}
+			{# CPAP Fit: sem estoque o card não mostra preço nem preço no Pix (mesma regra da página de produto,
+			   snippets/product/product-form.tpl). Placeholders do editor seguem com preço. #}
+			{% set qd_item_sem_estoque = not product.is_placeholder and not product.available and not store.is_catalog %}
+
+			{% if product.display_price and not qd_item_sem_estoque %}
 				{% if not product.is_placeholder and product.isSubscribable() and product.isSubscriptionOnly() %}
 					{% include 'snippets/subscriptions/subscription-price.tpl' with {
 						location: 'product_list',
@@ -166,7 +170,7 @@
 				{% endif %}
 
 				{% include 'snippets/payments/payment-discount-price.tpl' with {
-					visibility_condition: settings.payment_discount_price,
+					visibility_condition: settings.payment_discount_price and not qd_item_sem_estoque,
 					location: 'product',
 					container_classes: 'product-item-payment-discount',
 				} %}

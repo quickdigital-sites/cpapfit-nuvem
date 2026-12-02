@@ -67,8 +67,10 @@
 			"url": "{{ product.canonical_url }}",
 			"priceCurrency": "{{ product.currency }}",
 			"price": "{{ structured_data_price / 100 }}",
+			{# CPAP Fit: disponibilidade sempre informada e pela mesma regra da página (product.available) — antes só
+			   saía com controle de estoque e pelo product.stock, que é vazio no estoque infinito #}
+			"availability": "http://schema.org/{{ product.available ? 'InStock' : 'OutOfStock' }}",
 			{% if product.stock_control %}
-				"availability": "http://schema.org/{{ product.stock ? 'InStock' : 'OutOfStock' }}",
 				"inventoryLevel": {
 					"@type": "QuantitativeValue",
 					"value": "{{ product.stock }}"
@@ -241,8 +243,10 @@
 				"url": "{{ product.canonical_url }}",
 				"priceCurrency": "{{ product.currency }}",
 				"price": "{{ structured_data_price / 100 }}",
+				{# CPAP Fit: disponibilidade sempre informada e pela mesma regra da página (product.available) — antes só
+				   saía com controle de estoque e pelo product.stock, que é vazio no estoque infinito #}
+				"availability": "http://schema.org/{{ product.available ? 'InStock' : 'OutOfStock' }}",
 				{% if product.stock_control %}
-					"availability": "http://schema.org/{{ product.stock ? 'InStock' : 'OutOfStock' }}",
 					"inventoryLevel": {
 						"@type": "QuantitativeValue",
 						"value": "{{ product.stock }}"
