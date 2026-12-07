@@ -10,6 +10,24 @@ Convenção: `[ ]` aberto · `[x]` resolvido (mantém no histórico com a data).
 
 ## Aberto
 
+- [ ] **QA — bugs de Pix, banner e telefone (2026-12-07):**
+  - **BUG-004.2 (feito no tema, falta deploy):** "Ou R$ X com Pix" do carrinho usava o `max_payment_discount` da
+    plataforma, que com o Mercado Pago considera só o 1º produto. Agora = (produtos − descontos) × 0,90 + frete
+    (`payment-discount-price.tpl` + `initCartPixPrice` em `pix-price.js`), usando o campo "Desconto no Pix" das
+    configurações do tema — **manter igual ao % do Pix no Mercado Pago**. Conferir na loja: vários produtos,
+    quantidade > 1, com e sem frete calculado.
+  - **BUG-004.1 (fora do tema):** pedido #137 (Pix + brinde "Sabonete Nobac" acima de R$ 250) saiu sem
+    "Desconto por Pix"; #138 (Pix, sem brinde) saiu com. O tema não entra no cálculo do checkout (só CSS e o app
+    NubeSDK do rodapé, sem lógica de desconto). Abrir chamado na Nuvemshop/Mercado Pago com os dois pedidos.
+  - **BUG-004.3:** já resolvido em 01/12 (cupom em destaque vazio esconde a faixa do rodapé; religar = preencher
+    Configurações do tema › Página de produto › Código do cupom).
+  - **BUG-002 (feito no tema, falta deploy):** slide com "Foto para celular" segue 840 × 600 no celular
+    (`blocks/slide.tpl` + `main.css`). **Depois do deploy:** apagar o CSS personalizado da seção "Banner principal
+    (fotos que passam sozinhas) (cópia)" no editor (o push preserva o conteúdo do editor, então ele continua lá até
+    alguém apagar). Atualização do Ipanema (v2.0.0): levar `slide.tpl` e o bloco do `main.css` junto com o resto do fork.
+  - **BUG-003 (aguardando):** formato de telefone exigido pelo RD Station não está documentado — perguntar à
+    CPAP Fit/RD antes de mascarar (cadastro, Fale conosco e "Avise-me").
+
 - [ ] **Produto sem estoque — "Avise-me quando chegar" (2026-12-02, no ar):** sem estoque, a página e os cards
   (categoria, busca, vitrines) ficam sem preço, sem COMPRAR/WhatsApp e sem frete; na página entra o formulário
   (nome, e-mail, WhatsApp) — `snippets/qd-avise-me.tpl`. Schema: `availability` agora sai sempre, por

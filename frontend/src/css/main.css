@@ -74,6 +74,23 @@
   margin-right: 0;
 }
 
+/* Carrossel de fotos (seção "slideshow") no celular — BUG-002.
+   Em largura total a seção imprime min-height: <altura>vh inline (60vh no "Banner principal") no container e em
+   cada slide. No celular isso deixa o slide bem mais alto que a foto de 840 × 600 e o object-fit: cover corta as
+   laterais. Quando o slide tem "Foto para celular" (classe vem de blocks/slide.tpl), o slide segue a proporção
+   da foto. min-height: auto (e não 0) deixa o slide crescer se houver texto por cima.
+   O hero da home (data-section-id="hero") tem altura própria no home.css e fica de fora. Computador não muda. */
+@media (max-width: 47.9988em) {
+  .js-slideshow-container:not([data-section-id="hero"]):has(.qd-slide-mobile-photo) {
+    min-height: 0 !important;
+  }
+  .js-slideshow-container:not([data-section-id="hero"]) .swiper-slide.media.qd-slide-mobile-photo {
+    min-height: auto !important;
+    height: auto !important;
+    aspect-ratio: 840 / 600;
+  }
+}
+
 /* ==========================================================================
    Header CPAP Fit — restiliza o header NATIVO do Ipanema (sem fork, só CSS).
    DOM nativo:

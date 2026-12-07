@@ -41,3 +41,52 @@ export default function initPixPrice() {
   new MutationObserver(sync).observe(box, opts);
   sync();
 }
+
+/**
+ * "Ou R$ X com Pix" do carrinho (lateral e página /comprar) — BUG-004.2.
+ * O JS da plataforma escreve ali cart.max_payment_discount.price + frete, e com o Mercado Pago esse valor
+ * considera só o 1º produto. Aqui: (produtos − descontos) × (1 − %Pix) + frete, refeito a cada mudança.
+ * - Produtos: LS.data.cart.total (centavos, sem frete), que a plataforma atualiza a cada mudança no carrinho.
+ * - Frete: o que a plataforma somou no total exibido (.js-cart-total) — total exibido − produtos.
+ * O % vem do Twig (data-qd-pix-percent, campo "Desconto no Pix" das configurações do tema).
+ */
+export function initCartPixPrice() {
+  document.querySelectorAll(".js-cart-total-container").forEach((wrap) => {
+    const box = wrap.querySelector(".js-payment-discount-price-cart-container[data-qd-pix-percent]");
+    const priceEl = box?.querySelector(".js-payment-discount-price-cart");
+    const totalEl = wrap.querySelector(".js-cart-total");
+    const pct = parseFloat(box?.dataset.qdPixPercent);
+    if (!priceEl || !totalEl || !(pct > 0)) return;
+
+    let busy = false;
+    const sync = () => {
+      if (busy) return;
+      busy = true;
+      const cents = window.LS?.data?.cart?.total;
+      const products = Number.isFinite(cents) ? cents / 100 : null;
+      const shown = toNumber(totalEl.textContent);
+      const shipping = shown !== null && products !== null ? Math.max(0, shown - products) : 0;
+      if (products > 0) {
+        const pixProducts = Math.round(products * (100 - pct)) / 100;
+        const value = toMoney(Math.round((pixProducts + shipping) * 100) / 100);
+        // Mantém a conta da plataforma (LS.addToTotal: priceraw/100 + frete) certa na próxima atualização
+        const raw = String(Math.round(pixProducts * 100));
+        if (priceEl.getAttribute("data-priceraw-without-shipping") !== raw) {
+          priceEl.setAttribute("data-priceraw-without-shipping", raw);
+        }
+        if (priceEl.textContent.trim() !== value) priceEl.textContent = value;
+        const name = box.querySelector(".js-payment-discount-name-cart");
+        if (name && name.textContent !== "Pix") name.textContent = "Pix";
+        if (box.style.display === "none") box.style.display = "";
+      } else if (box.style.display !== "none") {
+        box.style.display = "none";
+      }
+      busy = false;
+    };
+
+    const opts = { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["style"] };
+    new MutationObserver(sync).observe(totalEl, opts);
+    new MutationObserver(sync).observe(box, opts);
+    sync();
+  });
+}

@@ -40,8 +40,10 @@
 {% set image_alt = slide.image | media_alt | default('accessibility.slide' | t) %}
 {% set image_mobile_alt = slide.image_mobile | media_alt | default('accessibility.slide' | t) %}
 
+{# CPAP Fit (BUG-002): com foto de celular, no celular o slide segue a proporção da foto (840 × 600) em vez da
+   altura mínima em vh da seção, que cortava as laterais — CSS em frontend/src/css/main.css (qd-slide-mobile-photo) #}
 <div
-  class="swiper-slide media {% if slide_auto_height %}media-auto{% endif %}"
+  class="swiper-slide media {% if slide_auto_height %}media-auto{% endif %}{% if has_mobile_image and not slide_auto_height %} qd-slide-mobile-photo{% endif %}"
   {{ block | block_attributes }}
   data-store="slide-{{ block.id }}"
   style="{{ slide_height_style | default('') }} {% if show_overlay %}--media-overlay-color: {{ overlay_color }}; --media-overlay-opacity: {{ overlay_opacity }};{% endif %} {% if text_color %}color: {{ text_color }};{% endif %}"

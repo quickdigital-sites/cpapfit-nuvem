@@ -19,7 +19,7 @@ import initFooter from "./components/footer.js";
 import initPlp from "./components/plp.js";
 import initPriceRange from "./components/price-range.js";
 import initPdp from "./components/pdp.js";
-import initPixPrice from "./components/pix-price.js";
+import initPixPrice, { initCartPixPrice } from "./components/pix-price.js";
 import initInstitucional from "./components/institucional.js";
 import initExternalLinks from "./components/external-links.js";
 import initWhatsappFloat from "./components/whatsapp-float.js";
@@ -39,6 +39,7 @@ initPriceRange();   // faixa de preço com slider (filtro da listagem)
 initPlp();          // PLP: cabeçalho da listagem, paginação numerada, filtros recolhíveis, texto SEO
 initPdp();          // PDP: card do topo, preços + cupom, botão WhatsApp
 initPixPrice();     // PDP: preço no Pix acompanha a variação escolhida
+initCartPixPrice(); // carrinho: "Ou R$ X com Pix" sobre todos os produtos + frete (BUG-004.2)
 initInstitucional(); // páginas institucionais + Fale conosco: menu lateral, lojas, campos do formulário
 initFooter();       // footer: copiar cupom, menus (acordeão no mobile), "Seu nome" na newsletter
 initExternalLinks(); // links para outro domínio abrem em nova aba (HTML que o Twig não controla)

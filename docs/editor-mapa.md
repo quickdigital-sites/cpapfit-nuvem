@@ -66,6 +66,7 @@ Campos que saíram do editor continuam com o valor gravado em `config/settings_d
 | `product_hover` | Cartão de produto › Mostrar a segunda foto ao passar o mouse | — **saiu do editor** (valor mantido) |
 | `product_item_slider` | Cartão de produto › Mostrar as fotos em um carrossel para cada produto | — **saiu do editor** (valor mantido) |
 | `last_product_category` | Cartão de produto › Aviso de últimas unidades | Vitrines de produtos › Avisar "Última peça!" quando restar 1 unidade |
+| `qd_pix_discount` | — (novo) | Vitrines de produtos › Desconto no Pix mostrado nos cards e no carrinho (%) — também refaz o "Ou R$ X com Pix" do carrinho sobre todos os produtos + frete |
 | `variant_format` | Formulário de produto › Formato | — **saiu do editor** (valor mantido) |
 | `image_color_variants` | Formulário de produto › Mostrar a foto da variação de cor como botão | — **saiu do editor** (valor mantido) |
 | `size_guide_url` | Formulário de produto › Guia de medidas | Página de produto › Link da tabela de medidas |

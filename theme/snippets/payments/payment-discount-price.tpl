@@ -33,6 +33,17 @@
 		{% endif %}
 	{% endif %}
 
+	{# CPAP Fit (BUG-004.2): no carrinho, o cart.maxPaymentDiscount que a plataforma calcula com o Mercado Pago
+	   considera só o 1º produto (ex.: 79,90 + 188,09 virava 71,91). Com o percentual do campo "Desconto no Pix"
+	   o preço no Pix é refeito sobre o total dos produtos (cart.total = produtos − descontos, sem frete).
+	   O frete é somado pela plataforma e pelo JS (frontend/src/js/components/pix-price.js, initCartPixPrice). #}
+	{% if is_cart and (settings.qd_pix_discount | default(0)) > 0 %}
+		{% set qd_pix_pct = settings.qd_pix_discount %}
+		{% set qd_pix_name = 'Pix' %}
+		{% set price_value = (cart.total * (100 - qd_pix_pct) / 100) | round %}
+		{% set combines_with_free_shipping = 'true' %}
+	{% endif %}
+
 	{% set hide_on_product = is_product and (not product.display_price or (not product.showMaxPaymentDiscount and not (qd_pix_pct > 0))) %}
 	{% set hide_on_cart = is_cart and (price_value <= 0 or price_value >= cart.total) %}
 

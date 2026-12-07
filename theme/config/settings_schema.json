@@ -181,9 +181,9 @@
         "type": "setting",
         "setting_type": "number",
         "id": "qd_pix_discount",
-        "label": "Desconto no Pix mostrado nos cards (%)",
+        "label": "Desconto no Pix mostrado nos cards e no carrinho (%)",
         "default": 10,
-        "info": "Use o mesmo percentual configurado no Pix em Configurações › Meios de pagamento. O cartão mostra \"R$ X com Pix\" acima do preço cheio. 0 esconde. Na página do produto o valor vem direto do meio de pagamento."
+        "info": "Use o mesmo percentual configurado no Pix em Configurações › Meios de pagamento. O cartão mostra \"R$ X com Pix\" acima do preço cheio e o carrinho mostra \"Ou R$ X com Pix\" (desconto sobre os produtos, frete somado). 0 esconde nos cards e volta ao cálculo da plataforma no carrinho. Na página do produto o valor vem direto do meio de pagamento."
       }
     ]
   },

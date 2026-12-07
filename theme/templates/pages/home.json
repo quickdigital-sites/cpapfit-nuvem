@@ -783,13 +783,31 @@
                 "link": "/produtos/?brand=Ventcare",
                 "image": "https://cdn.jsdelivr.net/gh/quickdigital-sites/quickdigital-sites-cpapfit-assets@0f226159057ac2cb72437865c6e4510e67bec7c0/design/assets/home/marca-ventcare.png"
               }
+            },
+            "category-item_q4oc": {
+              "type": "category-item",
+              "settings": {
+                "text": "Philips",
+                "link": "https://www.cpapfit.com.br/produtos/?brand=Philips%20Respironics",
+                "image": "@media-lib:a06b0ece-0b91-4e1c-8ff7-6c475e2aea2f"
+              }
+            },
+            "category-item_15bv": {
+              "type": "category-item",
+              "settings": {
+                "text": "Gaslive",
+                "link": "https://www.cpapfit.com.br/produtos/?brand=Gaslive",
+                "image": "@media-lib:5b3c502b-7979-467a-b7f4-199fb60dd25c"
+              }
             }
           },
           "block_order": [
+            "category-item_q4oc",
+            "m4",
+            "category-item_15bv",
             "m1",
             "m2",
             "m3",
-            "m4",
             "m5",
             "m6",
             "m7"
@@ -913,18 +931,19 @@
                   "settings": {
                     "video_type": "manual",
                     "aspect_ratio": "16by9",
-                    "show_cover_image": true,
-                    "cover_image": "https://cdn.jsdelivr.net/gh/quickdigital-sites/quickdigital-sites-cpapfit-assets@0f226159057ac2cb72437865c6e4510e67bec7c0/design/assets/home/video-capa.webp",
                     "use_different_mobile_format": false,
-                    "format_mobile": "16by9"
+                    "format_mobile": "16by9",
+                    "video_url": "https://youtube.com/shorts/i4fICUWywVU?si=L5n3XIKwBUSf-Z9U",
+                    "cover_image": null,
+                    "show_cover_image": false
                   }
                 },
                 "legenda": {
                   "type": "text",
                   "settings": {
-                    "text": "NOVA máscara para quem usa CPAP super confortável",
                     "width": "fill",
-                    "size": "paragraph"
+                    "size": "paragraph",
+                    "text": "CPAP AirSense 1 da Resmed - Veja diversos detalhes desse modelo"
                   }
                 }
               },
@@ -951,18 +970,19 @@
                   "settings": {
                     "video_type": "manual",
                     "aspect_ratio": "16by9",
-                    "show_cover_image": true,
                     "cover_image": "https://cdn.jsdelivr.net/gh/quickdigital-sites/quickdigital-sites-cpapfit-assets@0f226159057ac2cb72437865c6e4510e67bec7c0/design/assets/home/video-capa.webp",
                     "use_different_mobile_format": false,
-                    "format_mobile": "16by9"
+                    "format_mobile": "16by9",
+                    "show_cover_image": false,
+                    "video_url": "https://youtube.com/shorts/vEeDhwUt6ck?si=aPiYjcZbxhxSE0N_"
                   }
                 },
                 "legenda": {
                   "type": "text",
                   "settings": {
-                    "text": "NOVA máscara para quem usa CPAP super confortável",
                     "width": "fill",
-                    "size": "paragraph"
+                    "size": "paragraph",
+                    "text": "Comprar CPAP online é seguro?"
                   }
                 }
               },
@@ -989,18 +1009,19 @@
                   "settings": {
                     "video_type": "manual",
                     "aspect_ratio": "16by9",
-                    "show_cover_image": true,
                     "cover_image": "https://cdn.jsdelivr.net/gh/quickdigital-sites/quickdigital-sites-cpapfit-assets@0f226159057ac2cb72437865c6e4510e67bec7c0/design/assets/home/video-capa.webp",
                     "use_different_mobile_format": false,
-                    "format_mobile": "16by9"
+                    "format_mobile": "16by9",
+                    "show_cover_image": false,
+                    "video_url": "https://youtube.com/shorts/thLMJPzG0ws?si=HlCaTAjFLavXpJm4"
                   }
                 },
                 "legenda": {
                   "type": "text",
                   "settings": {
-                    "text": "NOVA máscara para quem usa CPAP super confortável",
                     "width": "fill",
-                    "size": "paragraph"
+                    "size": "paragraph",
+                    "text": "O seu conforto ao usar CPAP depende da escolha certa da máscara"
                   }
                 }
               },
@@ -1027,18 +1048,19 @@
                   "settings": {
                     "video_type": "manual",
                     "aspect_ratio": "16by9",
-                    "show_cover_image": true,
                     "cover_image": "https://cdn.jsdelivr.net/gh/quickdigital-sites/quickdigital-sites-cpapfit-assets@0f226159057ac2cb72437865c6e4510e67bec7c0/design/assets/home/video-capa.webp",
                     "use_different_mobile_format": false,
-                    "format_mobile": "16by9"
+                    "format_mobile": "16by9",
+                    "video_url": "https://youtube.com/shorts/MSjRzR0T3Ko?si=Ub5K9GKaWrREnOS4",
+                    "show_cover_image": false
                   }
                 },
                 "legenda": {
                   "type": "text",
                   "settings": {
-                    "text": "NOVA máscara para quem usa CPAP super confortável",
                     "width": "fill",
-                    "size": "paragraph"
+                    "size": "paragraph",
+                    "text": "CPAP SleepLive 12 PRO Yuwell"
                   }
                 }
               },
@@ -1105,7 +1127,7 @@
               "settings": {
                 "text": "Vendas de equipamentos",
                 "link": "/produtos/",
-                "image": "https://cdn.jsdelivr.net/gh/quickdigital-sites/quickdigital-sites-cpapfit-assets@0f226159057ac2cb72437865c6e4510e67bec7c0/design/assets/home/servico-vendas.png"
+                "image": "@media-lib:f5c094bf-750a-4509-a34a-3b7d351197be"
               }
             },
             "s2": {
@@ -1113,7 +1135,7 @@
               "settings": {
                 "text": "Aluguel de CPAP e BIPAP",
                 "link": "https://wa.me/554840421861",
-                "image": "https://cdn.jsdelivr.net/gh/quickdigital-sites/quickdigital-sites-cpapfit-assets@0f226159057ac2cb72437865c6e4510e67bec7c0/design/assets/home/servico-aluguel-cpap.png"
+                "image": "@media-lib:f1f03084-ddaf-46e7-8384-42e487647646"
               }
             },
             "s3": {
@@ -1121,7 +1143,7 @@
               "settings": {
                 "text": "Acompanhamento clínico",
                 "link": "/acompanhamento-passos/",
-                "image": "https://cdn.jsdelivr.net/gh/quickdigital-sites/quickdigital-sites-cpapfit-assets@0f226159057ac2cb72437865c6e4510e67bec7c0/design/assets/home/servico-acompanhamento.png"
+                "image": "@media-lib:c7613bf3-0e2d-4d75-b2a7-ecc6b48257c2"
               }
             },
             "s4": {
@@ -1129,7 +1151,7 @@
               "settings": {
                 "text": "Aluguel de ventiladores",
                 "link": "https://wa.me/554840421861",
-                "image": "https://cdn.jsdelivr.net/gh/quickdigital-sites/quickdigital-sites-cpapfit-assets@0f226159057ac2cb72437865c6e4510e67bec7c0/design/assets/home/servico-aluguel-ventiladores.png"
+                "image": "@media-lib:eccb73d8-4312-4c37-b199-4da83163033f"
               }
             }
           },
