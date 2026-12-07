@@ -754,3 +754,7 @@
 }
 .qd-phone-error[hidden] { display: none; }
 input[data-qd-phone][aria-invalid="true"] { border-color: #c90109; }
+
+/* BUG-005: "com Pix ou Boleto" ao lado do preço com desconto (cards, página de produto, carrinho) — o "com" e o
+   nome da forma de pagamento quebram juntos para a linha de baixo, nunca separados */
+.qd-pay-with { white-space: nowrap; }

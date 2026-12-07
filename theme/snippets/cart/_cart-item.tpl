@@ -8,9 +8,18 @@
 {% set discount_percentage = item.discount_percentage %}
 {% set is_gift = item.is_gift %}
 
+{# CPAP Fit (BUG-005): % de desconto no Pix e no Boleto do produto — o JS do carrinho (pix-price.js) refaz
+   "com Pix ou Boleto" com eles quando o carrinho muda sem recarregar (regra em snippets/payments/qd-payment-discount-label.tpl) #}
+{% set qd_item_pix = 0 %}
+{% set qd_item_boleto = 0 %}
+{% for gateway in item.product.payment_methods_config ?? [] %}
+	{% if (gateway.payment_method_discounts.pix.discount ?? 0) > qd_item_pix %}{% set qd_item_pix = gateway.payment_method_discounts.pix.discount %}{% endif %}
+	{% if (gateway.payment_method_discounts.boleto.discount ?? 0) > qd_item_boleto %}{% set qd_item_boleto = gateway.payment_method_discounts.boleto.discount %}{% endif %}
+{% endfor %}
+
 {{ component('nubesdk-slot', { type: "before_line_item", pick: item.id }) }}
 
-<div class="js-cart-item {{ item_type_classes }} cart-item {{ item_page_classes }}" data-item-id="{{ item.id }}" data-gift="{{ is_gift ? 'true' : 'false' }}" {% if not cart_page %}data-cart-ajax{% endif %} data-confirm-remove="{{ 'cart.remove_confirm' | t }}" data-store="cart-item-{{ item.product.id }}" data-component="cart.line-item">
+<div class="js-cart-item {{ item_type_classes }} cart-item {{ item_page_classes }}" data-item-id="{{ item.id }}" data-gift="{{ is_gift ? 'true' : 'false' }}" data-qd-pay-pix="{{ qd_item_pix }}" data-qd-pay-boleto="{{ qd_item_boleto }}" {% if not cart_page %}data-cart-ajax{% endif %} data-confirm-remove="{{ 'cart.remove_confirm' | t }}" data-store="cart-item-{{ item.product.id }}" data-component="cart.line-item">
 
     {# Cart item image #}
 

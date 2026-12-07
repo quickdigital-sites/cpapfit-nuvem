@@ -163,7 +163,7 @@
 		{% set hideDiscountDisclaimer = not product.showMaxPaymentDiscountNotCombinableDisclaimer %}
 
 		<div class="js-product-discount-container product-payment-discount" {% if hideDiscountContainer %}style="display: none;"{% endif %}>
-			<span class="text-accent">{{ product.maxPaymentDiscount.value }}% {{ 'product.discount_off' | t }}</span> {{ 'product.paying_with' | t }} {{ product.maxPaymentDiscount.paymentProviderName }}
+			<span class="text-accent">{{ product.maxPaymentDiscount.value }}% {{ 'product.discount_off' | t }}</span> {{ 'product.paying_with' | t }} {% include 'snippets/payments/qd-payment-discount-label.tpl' with { location: 'product', qd_shown_pct: product.maxPaymentDiscount.value, qd_fallback_name: product.maxPaymentDiscount.paymentProviderName } %}{# CPAP Fit (BUG-005) #}
 			{% set max_installments = product.maxPaymentDiscount.maxInstallments %}
 			<span
 				class="js-payment-discount-installments"

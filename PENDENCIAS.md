@@ -10,6 +10,23 @@ Convenção: `[ ]` aberto · `[x]` resolvido (mantém no histórico com a data).
 
 ## Aberto
 
+- [ ] **BUG-005 — "com Pix ou Boleto" (2026-12-07, feito no tema, falta deploy):** com 10% no Boleto também, a
+  plataforma (`maxPaymentDiscount`) escolhia um nome só ("com Boleto"). Agora o nome sai do desconto de cada forma de
+  pagamento do produto (`product.payment_methods_config[gateway].payment_method_discounts.pix/boleto.discount`):
+  mesmo % no Pix e no Boleto → "com Pix ou Boleto"; só um → o nome dele. Regra em
+  `snippets/payments/qd-payment-discount-label.tpl` (cards, página de produto, quick shop, carrinho); no carrinho
+  vale o % que se aplica a todos os produtos (brindes fora) e o JS (`pix-price.js`) refaz o nome quando o carrinho muda
+  (`data-qd-pay-pix/boleto` em `_cart-item.tpl`). Conta do preço (BUG-004.2) não mudou. O selo "10% OFF" da página
+  de produto, que tinha sumido com o Boleto ligado, voltou (`data-qd-off`). Testado num rascunho (tema 15064577,
+  "TEMP teste BUG-005 (apagar)"), 360/390/430/desktop. **Falta:**
+  - **Limite da plataforma:** nas vitrines da home ("Destaques", "Mais vendidos") e em "produtos relacionados" da
+    página de produto, a plataforma manda Boleto = 0% para os mesmos produtos que têm 10% na categoria e na página
+    deles — ali continua "com Pix". **Reconferir em 2026-12-08;** se não mudou, redigir chamado à Nuvemshop (em
+    português) com exemplos de produtos e os valores de `payment_methods_config` na categoria × na home (ex.:
+    produto 376033796, R$ 188,09: Boleto 10% na listagem, 0% em "Destaques"). Não abrir chamado antes disso.
+  - Alguns produtos têm Boleto 0% de verdade (ex.: R$ 13,50 e R$ 34,11 nos relacionados do Tubo T) e mostram "com Pix"
+    — conferir com o cliente se é intencional.
+
 - [ ] **QA — bugs de Pix, banner e telefone (2026-12-07):**
   - **BUG-004.2 (feito no tema, falta deploy):** "Ou R$ X com Pix" do carrinho usava o `max_payment_discount` da
     plataforma, que com o Mercado Pago considera só o 1º produto. Agora = (produtos − descontos) × 0,90 + frete
