@@ -59,7 +59,7 @@ export const DEFAULTS: {
 	paymentNote: "Até 12x sem juros no cartão de crédito",
 	// rodapé legal do tema (design/components/footer-base.html)
 	companyInfo:
-		"DSP Equipamentos, Rua Emílio Blum - 131 - Sala 206 Torre A - Centro - 88020-010 - Florianópolis - SC\nCNPJ: 29.695.217/0001-45",
+		"DSP Equipamentos, Rua Santo Inácio de Loyola - 87 - Loja 1 - Centro - 88015-330 - Florianópolis - SC\nCNPJ: 29.695.217/0001-45",
 	// O estado do checkout não informa descontos por meio de pagamento antes de o cliente escolher
 	// (só prices.discount_gateway, depois). Por isso o "10% OFF no Pix" fica no código; ligado em
 	// 2026-10-19 a pedido do Denis (10% no Pix em Configurações > Meios de pagamento). null desliga.

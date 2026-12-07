@@ -25,6 +25,9 @@ Convenção: `[ ]` aberto · `[x]` resolvido (mantém no histórico com a data).
     `nube-apps/checkout-quick/dist/main.min.js` como v6 do script #11515** no portal de parceiros
     (partners.nuvemshop.com.br/applications/details/42989/script/11515) e conferir no checkout. A v6 é a v5 sem o
     cupom (única mudança no código do app desde a v5).
+    **07/12:** v6 subida (6.js no CDN = build sem cupom), mas a loja seguia carregando `checkout-cpapfit/5.js` —
+    falta ativar a versão nova para a CPAP Fit. O rodapé do checkout também tinha o endereço antigo (Rua Emílio
+    Blum); corrigido no código → **subir como v7** (sem cupom + endereço novo) e ativar essa.
   - **BUG-002 (feito no tema, falta deploy):** slide com "Foto para celular" segue 840 × 600 no celular
     (`blocks/slide.tpl` + `main.css`). **Depois do deploy:** apagar o CSS personalizado da seção "Banner principal
     (fotos que passam sozinhas) (cópia)" no editor (o push preserva o conteúdo do editor, então ele continua lá até
