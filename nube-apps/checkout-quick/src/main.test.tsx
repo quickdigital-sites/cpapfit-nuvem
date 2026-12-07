@@ -97,17 +97,27 @@ describe("partes", () => {
 		]);
 	});
 
-	it("rodape: por padrão os 4 benefícios do Figma, na ordem, sem botão Copiar", () => {
+	it("rodape: por padrão Pix, 12x e frete, sem cupom (QUERO100 desligado em dez/2026)", () => {
 		expect(defaults.pixDiscount).toBe(10);
-		expect(defaults.coupon).toEqual(PHILIPS_COUPON);
+		expect(defaults.coupon).toBeNull();
 		const node = rodape.render(state("start"), defaults);
+		const t = all(node);
+		const order = ["10% OFF", "12x sem juros", "Frete grátis"].map((x) => t.indexOf(x));
+		expect(order.every((pos, i) => pos >= 0 && (i === 0 || pos > order[i - 1]))).toBe(true);
+		expect(t).toContain("no Pix");
+		expect(t).not.toContain("QUERO100");
+		expect(t).not.toContain("R$ 100 OFF");
+		expect(t).not.toMatch(/copiar/i);
+		expect(findAll(node, "svg")).toHaveLength(3);
+	});
+
+	it("rodape: com o cupom da Philips religado, os 4 benefícios do Figma na ordem", () => {
+		const node = rodape.render(state("start"), { ...defaults, coupon: PHILIPS_COUPON });
 		const t = all(node);
 		const order = ["10% OFF", "12x sem juros", "Frete grátis", "R$ 100 OFF"].map((x) => t.indexOf(x));
 		expect(order.every((pos, i) => pos >= 0 && (i === 0 || pos > order[i - 1]))).toBe(true);
-		expect(t).toContain("no Pix");
 		expect(t).toContain("na linha Philips");
 		expect(t).toContain("QUERO100");
-		expect(t).not.toMatch(/copiar/i);
 		expect(findAll(node, "svg")).toHaveLength(4);
 		// um separador entre cada benefício + a faixa em degradê
 		expect(findAll(node, "box")).toHaveLength(4);

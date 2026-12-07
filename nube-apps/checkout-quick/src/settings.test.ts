@@ -7,7 +7,7 @@ describe("readSettings", () => {
 		expect(s.freeShippingThreshold).toBeNull();
 		expect(s.disabled.size).toBe(0);
 		expect(s.footerBenefits).toBeNull();
-		expect(s.coupon).toEqual(PHILIPS_COUPON);
+		expect(s.coupon).toBeNull();
 		expect(s.pixDiscount).toBe(10);
 		expect(s.companyInfo).toBe(DEFAULTS.companyInfo);
 		expect(s.topBarMessages).toBeNull();
@@ -44,8 +44,8 @@ describe("readSettings", () => {
 	});
 
 	it("cupom precisa do código; texto tem padrão", () => {
-		// só o texto não basta: fica o cupom padrão
-		expect(readSettings({ coupon_text: "R$ 100 OFF" }).coupon).toEqual(PHILIPS_COUPON);
+		// só o texto não basta: fica o padrão (sem cupom)
+		expect(readSettings({ coupon_text: "R$ 100 OFF" }).coupon).toBeNull();
 		expect(readSettings({ coupon_code: "QUERO100" }).coupon).toEqual({ code: "QUERO100", text: "Cupom de desconto" });
 	});
 
