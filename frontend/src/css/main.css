@@ -740,6 +740,14 @@
   .swiper-button-outside:is(.swiper-button-prev, .swiper-button-next) { box-shadow: 0 2px 10px rgba(0, 0, 0, .15); }
 }
 
+/* Banner com "Mostrar a foto inteira" (setting auto_height da seção slideshow → .media-auto nos slides): a altura
+   segue a foto (Figma home-CPAP-desktop: 1920 × 540). Reserva o espaço da 1ª foto antes de ela carregar (sem pulo
+   de layout); carregada, vale a proporção real da imagem ("auto"). Desligado, nada muda. */
+.js-slideshow-container .media-auto .qd-hero-picture img { aspect-ratio: auto 1920 / 540; }
+@media (max-width: 47.9988em) {
+  .js-slideshow-container .media-auto .qd-hero-picture img { aspect-ratio: auto 840 / 600; }
+}
+
 /* Revela o que PLP, PDP e institucionais escondem até o JS arrumar a página (fallback de 3s se o JS falhar).
    Fica aqui porque os três módulos usam e cada um carrega só no seu template. */
 @keyframes qd-reveal { to { visibility: visible; } }

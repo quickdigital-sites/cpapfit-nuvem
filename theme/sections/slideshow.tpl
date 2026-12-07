@@ -118,6 +118,14 @@
       "default": 5,
       "disabled_if": "{{ section.settings.autoplay == false }}",
       "info": "Em segundos."
+    },
+    {
+      "type": "setting",
+      "setting_type": "toggle",
+      "id": "auto_height",
+      "label": "Mostrar a foto inteira",
+      "default": false,
+      "info": "A altura do banner segue a proporção da foto, no computador e no celular, sem cortar as laterais. Use fotos do mesmo tamanho em todos os slides (computador: 1920 × 540 px; celular: 840 × 600 px)."
     }
   ],
   "presets": [

@@ -10,6 +10,21 @@ Convenção: `[ ]` aberto · `[x]` resolvido (mantém no histórico com a data).
 
 ## Aberto
 
+- [ ] **Banner da home inteiro no computador (2026-12-07, falta ligar no editor):** com `min-height: 60vh` a foto
+  1920 × 540 (Figma home-CPAP-desktop) era cortada nas laterais (só 75% da largura visível em 1440 × 900). Toggle
+  **"Mostrar a foto inteira"** (`auto_height` nativo do Ipanema, padrão desligado) voltou ao editor da seção
+  "Banner principal"; ligado, a altura segue a foto no computador e no celular. CSS em `main.css` reserva o espaço
+  da 1ª foto antes de carregar. **Falta:** o cliente/Denis ligar o toggle no banner da home e conferir.
+- [ ] **Atualização para Ipanema v2.1.1 — levar para os arquivos sobrescritos:**
+  - `sections/slideshow.tpl`: o schema simplificado em pt-BR (só autoplay, tempo e "Mostrar a foto inteira").
+    Conferir se a v2.1.1 ainda tem `auto_height` com o mesmo id e o mesmo efeito (sem altura em vh e `media-auto`
+    nos slides); senão o `true` salvo no editor deixa de valer.
+  - `blocks/slide.tpl`: classe `qd-slide-mobile-photo` (BUG-002); include de `snippets/qd-hero-picture.tpl` no
+    1º slide; foto de exemplo só no editor (`is_preview`); `qd-link-attrs` no link do slide; schema em pt-BR com os
+    tamanhos recomendados.
+  - CSS (`main.css`, `home.css`, `institucional.css`) depende de: `.js-slideshow-container`, `.swiper-slide.media`,
+    `.media-auto`, `.media-visual` (relativa e img com `height: auto` no `media-auto`), `data-section-id` nas seções.
+
 - [ ] **BUG-005 — "com Pix ou Boleto" (2026-12-07, feito no tema, falta deploy):** com 10% no Boleto também, a
   plataforma (`maxPaymentDiscount`) escolhia um nome só ("com Boleto"). Agora o nome sai do desconto de cada forma de
   pagamento do produto (`product.payment_methods_config[gateway].payment_method_discounts.pix/boleto.discount`):
