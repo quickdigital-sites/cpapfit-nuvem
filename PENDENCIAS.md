@@ -22,7 +22,9 @@ Convenção: `[ ]` aberto · `[x]` resolvido (mantém no histórico com a data).
   - **BUG-004.3:** no tema, resolvido em 01/12 (cupom em destaque vazio esconde a faixa do rodapé; religar = preencher
     Configurações do tema › Página de produto › Código do cupom). **Mas o rodapé do checkout (app NubeSDK) ainda
     mostrava QUERO100** (conferido em 07/12): o padrão do app agora é sem cupom — **falta subir o
-    `nube-apps/checkout-quick/dist/main.min.js` como nova versão do script** no portal de parceiros e conferir no checkout.
+    `nube-apps/checkout-quick/dist/main.min.js` como v6 do script #11515** no portal de parceiros
+    (partners.nuvemshop.com.br/applications/details/42989/script/11515) e conferir no checkout. A v6 é a v5 sem o
+    cupom (única mudança no código do app desde a v5).
   - **BUG-002 (feito no tema, falta deploy):** slide com "Foto para celular" segue 840 × 600 no celular
     (`blocks/slide.tpl` + `main.css`). **Depois do deploy:** apagar o CSS personalizado da seção "Banner principal
     (fotos que passam sozinhas) (cópia)" no editor (o push preserva o conteúdo do editor, então ele continua lá até
@@ -124,9 +126,8 @@ Convenção: `[ ]` aberto · `[x]` resolvido (mantém no histórico com a data).
   `https://acompanhamento.oxisaude.com.br/?utm_source=cpapfit&utm_campaign=passos`. Ainda virão `produto` e `pedido`.
 - [ ] **Checkout (2026-10-19):** visual do Figma `367:13649` no ar pelo tema (bloco "CPAP Fit" no fim de
   `theme/static/checkout.scss.tpl`; script de checkout é sempre NubeSDK, então JS no checkout não serve). O rodapé
-  azul vem do app NubeSDK `nube-apps/checkout-quick`. **Falta (Denis):** subir o `dist/main.min.js` atual como v.3
-  do script #11515 (QuickDevTool #42989), testar no demo501 e instalar nas lojas — até lá o rodapé fica no layout da
-  v.2. **Falta conferir:** etapa de pagamento e pedido confirmado com o CSS novo. Não usar `static_url` no
+  azul vem do app NubeSDK `nube-apps/checkout-quick`. **Atualização (2026-12-07):** a versão instalada é a **v5** do script #11515 (QuickDevTool #42989) — idêntica
+  ao build do commit `42f1cc1`. **Falta conferir:** etapa de pagamento e pedido confirmado com o CSS novo. Não usar `static_url` no
   checkout.scss.tpl: no primeiro envio o checkout perdeu o CSS do tema (revertido em minutos).
 - [x] **Tema publicado mudou (2026-10-19):** a loja tinha passado a usar o **14688507 "CPAP Fit — Dev (1.4.2)"**
   (criado e publicado fora da sessão). O **14473488** foi publicado de novo a pedido do Denis; o 14688507 ficou como
