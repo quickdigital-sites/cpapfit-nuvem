@@ -62,8 +62,15 @@ export function initCartPixPrice() {
     const sync = () => {
       if (busy) return;
       busy = true;
-      const cents = window.LS?.data?.cart?.total;
+      // LS.data.cart só é preenchido pela plataforma depois deste script; até lá vale o total que o Twig
+      // imprime (.js-subtotal-price data-priceraw = cart.total, centavos, sem frete)
+      let cents = window.LS?.data?.cart?.total;
+      if (!Number.isFinite(cents)) cents = parseFloat(document.querySelector(".js-subtotal-price")?.dataset.priceraw);
       const products = Number.isFinite(cents) ? cents / 100 : null;
+      if (products === null) {
+        busy = false;
+        return; // ainda sem dado: não esconde nem mexe no que o Twig mostrou
+      }
       const shown = toNumber(totalEl.textContent);
       const shipping = shown !== null && products !== null ? Math.max(0, shown - products) : 0;
       if (products > 0) {
@@ -88,5 +95,8 @@ export function initCartPixPrice() {
     new MutationObserver(sync).observe(totalEl, opts);
     new MutationObserver(sync).observe(box, opts);
     sync();
+    // a plataforma monta LS.data.cart e o frete salvo depois: refaz quando a página termina de carregar
+    if (document.readyState !== "complete") window.addEventListener("load", sync, { once: true });
+    document.addEventListener("DOMContentLoaded", sync, { once: true });
   });
 }
