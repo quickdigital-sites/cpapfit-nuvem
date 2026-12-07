@@ -19,8 +19,10 @@ Convenção: `[ ]` aberto · `[x]` resolvido (mantém no histórico com a data).
   - **BUG-004.1 (fora do tema):** pedido #137 (Pix + brinde "Sabonete Nobac" acima de R$ 250) saiu sem
     "Desconto por Pix"; #138 (Pix, sem brinde) saiu com. O tema não entra no cálculo do checkout (só CSS e o app
     NubeSDK do rodapé, sem lógica de desconto). Abrir chamado na Nuvemshop/Mercado Pago com os dois pedidos.
-  - **BUG-004.3:** já resolvido em 01/12 (cupom em destaque vazio esconde a faixa do rodapé; religar = preencher
-    Configurações do tema › Página de produto › Código do cupom).
+  - **BUG-004.3:** no tema, resolvido em 01/12 (cupom em destaque vazio esconde a faixa do rodapé; religar = preencher
+    Configurações do tema › Página de produto › Código do cupom). **Mas o rodapé do checkout (app NubeSDK) ainda
+    mostrava QUERO100** (conferido em 07/12): o padrão do app agora é sem cupom — **falta subir o
+    `nube-apps/checkout-quick/dist/main.min.js` como nova versão do script** no portal de parceiros e conferir no checkout.
   - **BUG-002 (feito no tema, falta deploy):** slide com "Foto para celular" segue 840 × 600 no celular
     (`blocks/slide.tpl` + `main.css`). **Depois do deploy:** apagar o CSS personalizado da seção "Banner principal
     (fotos que passam sozinhas) (cópia)" no editor (o push preserva o conteúdo do editor, então ele continua lá até
