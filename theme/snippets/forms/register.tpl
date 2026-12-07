@@ -61,10 +61,12 @@
 		</div>
 
 		{# Phone #}
+		{# CPAP Fit (BUG-003): máscara "(48) 99999-9999" e E.164 para o RD Station (frontend/src/js/components/phone-field.js).
+		   "mask": a Nuvemshop continua recebendo o telefone com máscara; só o RD recebe +55... #}
 
 		<div class="form-group">
 			<label class="form-label" for="phone">{{ 'forms.phone.label' | t }}</label>
-			<input type="tel" id="phone" name="phone" value="{{ result.phone }}" autocorrect="off" autocapitalize="off" class="js-account-input form-control" placeholder="{{ 'forms.phone.placeholder' | t }}">
+			<input type="tel" id="phone" name="phone" value="{{ result.phone }}" autocorrect="off" autocapitalize="off" inputmode="tel" autocomplete="tel-national" data-qd-phone="mask" class="js-account-input form-control" placeholder="(00) 00000-0000">
 		</div>
 
 		{# Password #}

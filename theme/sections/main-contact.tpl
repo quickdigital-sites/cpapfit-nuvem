@@ -149,7 +149,8 @@
             {% endembed %}
 
             {% if not is_order_cancellation %}
-              {% embed "snippets/forms/form-input.tpl" with{input_for: 'phone', type_tel: true, input_name: 'phone', input_id: 'phone', input_label_text: 'contact.phone' | t, input_placeholder: 'contact.phone_placeholder' | t } %}
+              {# CPAP Fit (BUG-003): máscara e envio em E.164 (+55...) para o RD Station — frontend/src/js/components/phone-field.js #}
+              {% embed "snippets/forms/form-input.tpl" with{input_for: 'phone', type_tel: true, input_name: 'phone', input_id: 'phone', input_label_text: 'contact.phone' | t, input_placeholder: 'contact.phone_placeholder' | t, input_data_attr: 'qd-phone', input_data_val: 'e164' } %}
               {% endembed %}
 
               {% embed "snippets/forms/form-input.tpl" with{text_area: true, input_for: 'message', input_name: 'message', input_id: 'message', input_rows: '7', input_label_text: 'contact.message' | t, input_placeholder: 'contact.message_placeholder' | t } %}

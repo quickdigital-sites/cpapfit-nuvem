@@ -23,6 +23,7 @@ import initPixPrice, { initCartPixPrice } from "./components/pix-price.js";
 import initInstitucional from "./components/institucional.js";
 import initExternalLinks from "./components/external-links.js";
 import initWhatsappFloat from "./components/whatsapp-float.js";
+import initPhoneFields from "./components/phone-field.js";
 
 document.addEventListener("alpine:init", () => {
   // Componentes ficam disponíveis nos templates como x-data="miniCart()"
@@ -44,6 +45,7 @@ initInstitucional(); // páginas institucionais + Fale conosco: menu lateral, lo
 initFooter();       // footer: copiar cupom, menus (acordeão no mobile), "Seu nome" na newsletter
 initExternalLinks(); // links para outro domínio abrem em nova aba (HTML que o Twig não controla)
 initWhatsappFloat(); // WhatsApp flutuante menor no celular e sem cobrir os botões de compra
+initPhoneFields();  // telefone: máscara (48) 99999-9999 e E.164 (+55...) para o RD Station (BUG-003)
 
 // Overlay escuro atrás do submenu do menu desktop (mostrado por CSS :has no hover)
 (() => {

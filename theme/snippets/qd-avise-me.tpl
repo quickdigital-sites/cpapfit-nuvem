@@ -37,7 +37,7 @@
 			</div>
 			<div class="qd-notify-field">
 				<label class="qd-notify-label" for="qd-notify-phone">WhatsApp</label>
-				<input class="form-control" id="qd-notify-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000"/>
+				<input class="form-control" id="qd-notify-phone" type="tel" name="phone" autocomplete="tel-national" inputmode="tel" placeholder="(00) 00000-0000" data-qd-phone="e164"/>
 			</div>
 			<button class="qd-notify-submit btn btn-primary" type="submit" name="contact" value="Avise-me">Avise-me</button>
 		</form>

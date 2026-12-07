@@ -27,8 +27,16 @@ Convenção: `[ ]` aberto · `[x]` resolvido (mantém no histórico com a data).
     (`blocks/slide.tpl` + `main.css`). **Depois do deploy:** apagar o CSS personalizado da seção "Banner principal
     (fotos que passam sozinhas) (cópia)" no editor (o push preserva o conteúdo do editor, então ele continua lá até
     alguém apagar). Atualização do Ipanema (v2.0.0): levar `slide.tpl` e o bloco do `main.css` junto com o resto do fork.
-  - **BUG-003 (aguardando):** formato de telefone exigido pelo RD Station não está documentado — perguntar à
-    CPAP Fit/RD antes de mascarar (cadastro, Fale conosco e "Avise-me").
+  - **BUG-003 (feito no tema, falta deploy):** RD exige `phone` em E.164 (+5548999998888). O RD captura os
+    formulários pelo próprio script (`rd-js-integration`, carregado por uma tag HTML do GTM — a tag aparece **2 vezes**
+    no container), lendo os campos no **clique** do botão de envio. `frontend/src/js/components/phone-field.js`:
+    máscara "(48) 99999-9999" (10/11 números), erro em português se incompleto (aí nem o RD nem a loja recebem), e
+    E.164 no clique, antes do RD ler. Cadastro (`data-qd-phone="mask"`): a Nuvemshop segue recebendo a máscara — não
+    deu para testar se o cadastro aceita "+55…" (reCAPTCHA). Fale conosco e Avise-me (`"e164"`): loja e RD recebem +55….
+    **Falta:** (1) depois do deploy, mandar um envio real de cada formulário e conferir no RD que o erro de
+    mapeamento sumiu; (2) se quiserem o cadastro também em +55 na Nuvemshop, alguém cria uma conta de teste com
+    "+55…" no telefone — se aceitar, trocar para `data-qd-phone="e164"` em `snippets/forms/register.tpl`;
+    (3) ver com quem administra o GTM a tag do RD duplicada.
 
 - [ ] **Produto sem estoque — "Avise-me quando chegar" (2026-12-02, no ar):** sem estoque, a página e os cards
   (categoria, busca, vitrines) ficam sem preço, sem COMPRAR/WhatsApp e sem frete; na página entra o formulário
