@@ -7,7 +7,11 @@
  * Como o RD lê o formulário: o script do RD (rd-js-integration, carregado pelo GTM) põe um listener de
  * CLIQUE em fase de captura no botão de envio e lê os campos nesse clique, antes do evento submit, e só
  * envia se form.checkValidity() passar. Por isso a troca para E.164 acontece num listener de clique em
- * captura no window, que roda antes do listener do RD no botão.
+ * captura no window, que roda antes do listener do RD no botão. (Conferido em 08/12/2026 com o
+ * rd-js-integration 2.0.0 no ar: o RD recebe "phone":"+5548999998888" nos 3 formulários.) Um listener de
+ * submit em captura não bastaria sozinho: o submit acontece depois de o RD já ter lido o clique.
+ * Reforços: envio sem clique é convertido no submit (captura no window), e o envio que o RD guardou no
+ * localStorage para repetir tem o telefone corrigido para E.164 (fixPendingRdPhone).
  *
  * Marcação: <input name="phone" data-qd-phone="e164|mask">
  *  - "e164": o valor normalizado também vai para a Nuvemshop (Fale conosco, Avise-me).
@@ -108,6 +112,17 @@ function onInput(e) {
   if (input.validationMessage === PHONE_ERROR && isComplete(input.value)) setError(input, "");
 }
 
+/** Valida e troca o valor dos campos para E.164, guardando a máscara para devolver depois. */
+function convertToE164(inputs) {
+  inputs.forEach((input) => {
+    if (!validate(input)) return;
+    const e164 = toE164(input.value);
+    if (!e164 || input.value === e164) return;
+    input.dataset.qdPhoneMasked = formatPhone(input.value);
+    input.value = e164;
+  });
+}
+
 /** Clique num botão de envio: valida e põe o E.164 no campo antes de o RD ler. */
 function onSubmitClick(e) {
   const btn = e.target instanceof Element ? e.target.closest('button, input[type="submit"]') : null;
@@ -126,13 +141,7 @@ function onSubmitClick(e) {
   };
   form.addEventListener("submit", onSubmit, { once: true, capture: true });
 
-  inputs.forEach((input) => {
-    if (!validate(input)) return;
-    const e164 = toE164(input.value);
-    if (!e164) return;
-    input.dataset.qdPhoneMasked = formatPhone(input.value);
-    input.value = e164;
-  });
+  convertToE164(inputs);
 
   // Envio bloqueado (outro campo inválido, reCAPTCHA…): o cliente volta a ver a máscara
   setTimeout(() => {
@@ -145,7 +154,49 @@ function onSubmitClick(e) {
   }, 0);
 }
 
+/**
+ * Envio sem clique (form.requestSubmit(), script de terceiro): o clique acima não roda, então converte no
+ * submit, em captura no window (antes de qualquer listener do formulário). "e164" segue em E.164; "mask"
+ * continua com a máscara para a Nuvemshop. Se o envio veio de um clique, o campo já está convertido.
+ */
+function onSubmitCapture(e) {
+  const form = e.target;
+  if (!(form instanceof HTMLFormElement)) return;
+  const inputs = [...form.querySelectorAll('input[data-qd-phone="e164"]')].filter((i) => !i.dataset.qdPhoneMasked);
+  convertToE164(inputs);
+  inputs.forEach((input) => delete input.dataset.qdPhoneMasked); // segue em E.164: a plataforma pode ler depois
+}
+
+/**
+ * O RD guarda no localStorage o envio que não conseguiu mandar e repete a cada página carregada, até dar certo.
+ * Um envio antigo, com o telefone com máscara, ficaria voltando ao RD como "telefone incompatível": corrige o
+ * telefone guardado para E.164 antes de o script do RD (carregado depois, pelo GTM) reenviar.
+ */
+const RD_PENDING_KEY = "RdIntegrationFormData";
+export function fixPendingRdPhone(storage = window.localStorage) {
+  try {
+    const raw = storage.getItem(RD_PENDING_KEY);
+    if (!raw) return false;
+    const fields = JSON.parse(raw);
+    if (!Array.isArray(fields)) return false;
+    let changed = false;
+    fields.forEach((field) => {
+      if (!field || String(field.name).toLowerCase() !== "phone" || typeof field.value !== "string") return;
+      const e164 = toE164(field.value);
+      if (e164 && e164 !== field.value) {
+        field.value = e164;
+        changed = true;
+      }
+    });
+    if (changed) storage.setItem(RD_PENDING_KEY, JSON.stringify(fields));
+    return changed;
+  } catch {
+    return false; // localStorage bloqueado ou JSON inválido: deixa como está
+  }
+}
+
 export default function initPhoneFields() {
+  fixPendingRdPhone(); // em toda página: o RD reenvia o pendente em qualquer página que carregue
   const run = () => {
     const inputs = document.querySelectorAll("input[data-qd-phone]");
     if (!inputs.length) return;
@@ -166,6 +217,7 @@ export default function initPhoneFields() {
     if (!window.__qdPhoneClick) {
       window.__qdPhoneClick = true;
       window.addEventListener("click", onSubmitClick, true);
+      window.addEventListener("submit", onSubmitCapture, true);
     }
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
